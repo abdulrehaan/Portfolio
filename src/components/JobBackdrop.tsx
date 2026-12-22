@@ -3,9 +3,9 @@ import { useReducedMotion } from "motion/react";
 
 export type BackdropKind = "vision" | "data" | "ml";
 
-const CYAN = "237,241,245";
-const VIOLET = "122,137,152";
-const BLUE = "176,186,197";
+const CYAN = "34,211,238";
+const VIOLET = "168,85,247";
+const BLUE = "96,165,250";
 
 /** Small seeded random generator, so every visit draws the same scene. */
 function rng(seed: number) {

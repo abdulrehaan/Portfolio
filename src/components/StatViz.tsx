@@ -4,8 +4,8 @@ import { Eye } from "lucide-react";
 
 export type VizKind = "ring" | "grid" | "bars" | "arc";
 
-const CYAN = "#edf1f5";
-const VIOLET = "#7a8998";
+const CYAN = "#22d3ee";
+const VIOLET = "#a855f7";
 const GREY = "#475569";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,7 +22,7 @@ function Ring({ on, reduced }: VizProps) {
   const r = 30;
   return (
     <div className="flex items-center gap-3">
-      <svg viewBox="0 0 84 84" className="h-16 w-16 shrink-0 transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(237,241,245,0.5)]">
+      <svg viewBox="0 0 84 84" className="h-16 w-16 shrink-0 transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">
         <defs>
           <linearGradient id="sv-ring" x1="0" x2="1" y1="0" y2="1">
             <stop offset="0%" stopColor={CYAN} />
@@ -180,7 +180,7 @@ function Arc({ on, reduced, value }: VizProps & { value: number }) {
   const end = [60 + 46 * Math.cos(a), 56 - 46 * Math.sin(a)];
   return (
     <div className="flex justify-center">
-      <svg viewBox="0 0 120 64" className="h-16 w-[120px] shrink-0 overflow-visible transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(122,137,152,0.5)]">
+      <svg viewBox="0 0 120 64" className="h-16 w-[120px] shrink-0 overflow-visible transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.5)]">
         <defs>
           <linearGradient id="sv-arc" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0%" stopColor={CYAN} />
@@ -218,7 +218,7 @@ function Arc({ on, reduced, value }: VizProps & { value: number }) {
           cx={end[0]}
           cy={end[1]}
           r="4"
-          fill="#050506"
+          fill="#05060a"
           stroke={VIOLET}
           strokeWidth="2"
           initial={reduced ? false : { opacity: 0 }}

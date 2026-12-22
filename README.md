@@ -33,7 +33,7 @@ The site has a futuristic, neural-network theme and is built with React and Type
 - Scroll-triggered reveals, count-up stats and a timeline that fills as you scroll
 - Skill web drawn on a canvas, with data pulses, hover highlighting and a phone layout
 - Model cards that open in a dialog, with score bars for evaluation metrics
-- Project cards with 3D tilt and a cursor spotlight, magnetic buttons, glitch nav links and a custom glowing cursor
+- Project cards with 3D tilt and a cursor spotlight, magnetic buttons, glitch nav links and a custom neon cursor
 - Responsive layout with a mobile menu
 - Honours `prefers-reduced-motion`: heavy animations are turned off
 

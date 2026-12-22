@@ -127,7 +127,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="rounded-full border border-white/10 p-3 text-slate-400 transition hover:-translate-y-1 hover:border-cyan-neon hover:text-cyan-neon hover:shadow-[0_0_20px_rgba(237,241,245,0.4)]"
+                className="rounded-full border border-white/10 p-3 text-slate-400 transition hover:-translate-y-1 hover:border-cyan-neon hover:text-cyan-neon hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]"
               >
                 <GithubIcon />
               </a>
@@ -136,7 +136,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="rounded-full border border-white/10 p-3 text-slate-400 transition hover:-translate-y-1 hover:border-violet-neon hover:text-violet-neon hover:shadow-[0_0_20px_rgba(122,137,152,0.4)]"
+                className="rounded-full border border-white/10 p-3 text-slate-400 transition hover:-translate-y-1 hover:border-violet-neon hover:text-violet-neon hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]"
               >
                 <LinkedinIcon />
               </a>

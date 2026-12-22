@@ -41,7 +41,7 @@ function duration(period: string) {
   return m ? `${y} yr ${m} mo` : `${y} yr`;
 }
 
-const ACCENT = { vision: "237,241,245", data: "122,137,152", ml: "176,186,197" } as const;
+const ACCENT = { vision: "34,211,238", data: "168,85,247", ml: "96,165,250" } as const;
 
 /** True on screens wide enough for the side-by-side layout. */
 function useIsDesktop() {
@@ -161,7 +161,7 @@ export default function Experience() {
                   <span className="text-cyan-neon">&gt;</span> career.fit(epochs={n})
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-neon shadow-[0_0_6px_#edf1f5]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
                   live
                 </span>
               </div>
@@ -184,7 +184,7 @@ export default function Experience() {
                 <p className="text-slate-500">
                   status:{" "}
                   {activeJob.current ? (
-                    <span className="text-cyan-neon">
+                    <span className="text-emerald-300">
                       training<span className="caret" />
                     </span>
                   ) : (
@@ -222,7 +222,7 @@ export default function Experience() {
                   {/* keeps the text side dark enough to read */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090a]/95 via-[#08090a]/85 to-[#08090a]/45 md:via-[#08090a]/75 md:to-[#08090a]/0"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070912]/95 via-[#070912]/85 to-[#070912]/45 md:via-[#070912]/75 md:to-[#070912]/0"
                   />
                   <div
                     aria-hidden
@@ -237,10 +237,10 @@ export default function Experience() {
                       <span className="text-slate-300">{job.period}</span>
                       {dur && <span className="text-slate-500">· {dur}</span>}
                       {job.current ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-neon/40 bg-cyan-neon/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-cyan-neon">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-emerald-300">
                           <span className="relative flex h-1.5 w-1.5">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-neon opacity-75" />
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cyan-neon" />
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
                           </span>
                           Now · training
                         </span>

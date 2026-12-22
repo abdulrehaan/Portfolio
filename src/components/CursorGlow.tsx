@@ -36,7 +36,7 @@ export default function CursorGlow() {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-neon shadow-[0_0_12px_#edf1f5]"
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-neon shadow-[0_0_12px_#22d3ee]"
         style={{ x, y }}
       />
       <motion.div
@@ -46,8 +46,8 @@ export default function CursorGlow() {
         animate={{
           width: hovering ? 56 : 32,
           height: hovering ? 56 : 32,
-          borderColor: hovering ? "rgba(122,137,152,0.9)" : "rgba(237,241,245,0.6)",
-          backgroundColor: hovering ? "rgba(122,137,152,0.08)" : "rgba(237,241,245,0)",
+          borderColor: hovering ? "rgba(168,85,247,0.9)" : "rgba(34,211,238,0.6)",
+          backgroundColor: hovering ? "rgba(168,85,247,0.08)" : "rgba(34,211,238,0)",
         }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
       />

@@ -4,12 +4,12 @@ import { skillGroups } from "../data/portfolio";
 
 // One colour per skill group, sampled from the site's cyan -> blue -> violet theme.
 const GROUP_COLORS: [number, number, number][] = [
-  [237, 241, 245],
-  [208, 215, 222],
-  [176, 186, 197],
-  [150, 163, 176],
-  [122, 137, 152],
-  [108, 122, 137],
+  [34, 211, 238],
+  [56, 189, 248],
+  [96, 165, 250],
+  [129, 140, 248],
+  [168, 85, 247],
+  [192, 132, 252],
 ];
 const rgba = (c: number[], a: number) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${a})`;
 
@@ -426,7 +426,7 @@ export default function SkillWeb({ className }: Props) {
         glow.addColorStop(1, rgba(color, 0));
         ctx.fillStyle = glow;
         ctx.fillRect(pos.x - 22, pos.y - 22, 44, 44);
-        ctx.fillStyle = "#0d0e10";
+        ctx.fillStyle = "#0b0e17";
         ctx.strokeStyle = rgba(color, 1);
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -447,7 +447,7 @@ export default function SkillWeb({ className }: Props) {
         const tw = ctx.measureText(h.title).width;
         const x0 = h.align === "left" ? tx : h.align === "right" ? tx - tw : tx - tw / 2;
         // Dark backing so threads passing behind don't cut through the title
-        ctx.fillStyle = `rgb(12 13 15 / ${0.85 * alpha})`;
+        ctx.fillStyle = `rgb(11 14 23 / ${0.85 * alpha})`;
         ctx.beginPath();
         ctx.roundRect(x0 - 6, ty - 9, tw + 12, 18, 4);
         ctx.fill();
@@ -461,17 +461,17 @@ export default function SkillWeb({ className }: Props) {
       const pulse = 1 + Math.sin(time * 2.4) * (isOpen ? 0.03 : 0.07);
       const r = c.r * pulse;
       const glow = ctx.createRadialGradient(c.x, c.y, r * 0.4, c.x, c.y, r * 3.2);
-      glow.addColorStop(0, `rgb(237 241 245 / ${coreHover ? 0.45 : 0.3})`);
-      glow.addColorStop(0.5, `rgb(122 137 152 / ${coreHover ? 0.18 : 0.1})`);
-      glow.addColorStop(1, "rgb(122 137 152 / 0)");
+      glow.addColorStop(0, `rgb(34 211 238 / ${coreHover ? 0.45 : 0.3})`);
+      glow.addColorStop(0.5, `rgb(168 85 247 / ${coreHover ? 0.18 : 0.1})`);
+      glow.addColorStop(1, "rgb(168 85 247 / 0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(c.x, c.y, r * 3.2, 0, Math.PI * 2);
       ctx.fill();
       const ring = ctx.createLinearGradient(c.x - r, c.y - r, c.x + r, c.y + r);
-      ring.addColorStop(0, "#edf1f5");
-      ring.addColorStop(1, "#7a8998");
-      ctx.fillStyle = "#0d0e10";
+      ring.addColorStop(0, "#22d3ee");
+      ring.addColorStop(1, "#a855f7");
+      ctx.fillStyle = "#0b0e17";
       ctx.strokeStyle = ring;
       ctx.lineWidth = coreHover ? 2.2 : 1.6;
       ctx.beginPath();

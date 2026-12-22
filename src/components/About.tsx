@@ -75,7 +75,7 @@ export default function About() {
             <Reveal key={s.label} delay={i * 0.1}>
               <div
                 data-cursor="hover"
-                className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(237,241,245,0.15)]"
+                className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)]"
               >
                 <p className="text-gradient text-3xl font-bold md:text-4xl">
                   <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} />
