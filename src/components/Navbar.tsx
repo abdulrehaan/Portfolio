@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { navLinks, profile } from "../data/portfolio";
+import { navLinks } from "../data/portfolio";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -37,13 +37,7 @@ export default function Navbar() {
         scrolled ? "border-b border-white/5 bg-void/70 py-3 backdrop-blur-xl" : "py-6"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6">
-        <a href="#top" className="group font-mono text-lg font-bold text-white">
-          <span className="text-cyan-neon">&lt;</span>
-          {profile.shortName}
-          <span className="text-violet-neon">/&gt;</span>
-        </a>
-
+      <nav className="mx-auto flex max-w-6xl items-center justify-end px-6">
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((l, i) => (
             <li key={l.id}>
