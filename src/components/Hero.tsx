@@ -91,6 +91,21 @@ export default function Hero() {
         className="relative z-10 mx-auto -mt-24 w-full max-w-6xl px-6 pb-20 lg:mt-0 lg:pb-0"
       >
         <div className="lg:ml-auto lg:w-[46%]">
+          {profile.availability && (
+            <motion.div
+              variants={item}
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/5 px-3.5 py-1.5 font-mono text-xs text-emerald-300"
+            >
+              <span className="relative flex h-2 w-2">
+                {!reduced && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                )}
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              {profile.availability}
+            </motion.div>
+          )}
+
           <motion.h1
             variants={item}
             className="text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl xl:text-7xl"
@@ -110,7 +125,11 @@ export default function Hero() {
             {profile.role}
           </motion.p>
 
-          <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-4">
+          <motion.p variants={item} className="mt-3 max-w-md text-base leading-relaxed text-slate-400 md:text-lg">
+            {profile.punchline}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-4">
             <MagneticButton href="#projects">
               View Projects <ArrowUpRight className="h-4 w-4" />
             </MagneticButton>
