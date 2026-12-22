@@ -150,7 +150,8 @@ export const projects: Project[] = [
     problem: "Potholes and road cracks are usually spotted and reported by hand, which is slow and inconsistent.",
     built:
       "A YOLO11n detector trained on 27k road images from 7 countries, with image, video and live inference, risk scoring, hazard tracking and a dashboard that exports PDF/CSV reports.",
-    impact: "0.611 test mAP50 across 4 damage types, running at ~11 FPS on a laptop CPU with no GPU.",
+    impact:
+      "Automatically spots potholes and three kinds of road crack in photos and video, and runs live on an ordinary laptop with no special hardware.",
     note: "Client project · code confidential",
     metric: { value: "0.611", label: "test mAP50 · 7 countries" },
     tech: ["YOLO11 · Ultralytics", "PyTorch", "OpenCV", "Streamlit", "SQLite"],
