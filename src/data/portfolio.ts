@@ -139,6 +139,7 @@ export type Project = {
   icon: "scan" | "pen" | "eye" | "car";
   links?: ProjectLink[];
   note?: string; // small label, e.g. why there is no code link
+  illustration?: "drowsiness"; // an animated "how it works" diagram shown in the card
   card?: ModelCard;
 };
 
@@ -238,6 +239,7 @@ export const projects: Project[] = [
     metric: { value: "~92%", label: "detection accuracy" },
     tech: ["VGG16", "CNN", "Transfer Learning", "Python"],
     icon: "eye",
+    illustration: "drowsiness",
     card: {
       kind: "model",
       overview:

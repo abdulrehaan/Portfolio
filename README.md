@@ -15,7 +15,7 @@ The site has a futuristic, neural-network theme and is built with React and Type
 | About | A bio that lights up word by word like an attention model, education, and stat cards with animated mini-charts |
 | Skills | An interactive neural web: click the core and it bursts out into skill groups and skills |
 | Experience | Career drawn as a training-loss curve that draws itself as you scroll; each internship is a checkpoint, and each card has an animated background showing that kind of work |
-| Projects | Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations) |
+| Projects | Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations); Driver Drowsiness also has an animated "how it works" diagram |
 | Certifications | Courses and certificates that spiral out from the centre over a slowly turning spiral |
 | Contact | Email (with a copy button), LinkedIn and GitHub |
 

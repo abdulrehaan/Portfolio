@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { Project, ProjectLink } from "../data/portfolio";
 import ModelCardDialog from "./ModelCardDialog";
+import DrowsinessFlow from "./DrowsinessFlow";
 
 const icons: Record<Project["icon"], LucideIcon> = { scan: ScanEye, pen: PenTool, eye: Eye, car: Car };
 
@@ -95,6 +96,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             {project.title}
           </h3>
           <p className="mt-1 text-sm text-slate-300">{project.tagline}</p>
+          {project.illustration === "drowsiness" && <DrowsinessFlow />}
           <dl className="mt-5 space-y-3">
             {(
               [

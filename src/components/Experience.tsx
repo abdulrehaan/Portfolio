@@ -147,7 +147,6 @@ export default function Experience() {
   return (
     <section id="experience" className="relative mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
-       
         label="experience"
         title="Where I've worked"
         subtitle="My career as a training run: every internship is a checkpoint, and the loss keeps going down."
