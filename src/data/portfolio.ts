@@ -5,7 +5,7 @@ export const profile = {
   shortName: "Rehaan",
   role: "AI Engineer",
   // One line under the role in the hero.
-  punchline: "I build AI that works outside the notebook, on real roads, real data and real users.",
+  punchline: "I turn real-world data into AI systems that solve real problems.",
   // Shown as a small badge above the greeting; set to "" to hide it.
   taglines: ["AI Engineer", "Machine Learning", "Computer Vision", "Generative AI"],
   summary:
