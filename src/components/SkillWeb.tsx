@@ -18,9 +18,9 @@ const MONO = '"JetBrains Mono", ui-monospace, monospace';
 const STEP_MS = 1000 / 60;
 const OPEN_SECONDS = 1.6; // how long the web takes to fully spread out
 const MOBILE_BELOW = 700; // panel width (px) under which the phone layout is used
-// If nobody clicks, open the web on its own after this long on screen, so visitors
-// who don't notice the core still see the skills. Set to 0 to turn this off.
-const AUTO_OPEN_MS = 5000;
+// Open the web on its own shortly after it scrolls into view, so every visitor sees the
+// skills without clicking. The short delay lets them watch the burst. 0 = click only.
+const AUTO_OPEN_MS = 700;
 
 type Pt = { x: number; y: number };
 type Hub = Pt & { title: string; lx: number; ly: number; align: CanvasTextAlign };

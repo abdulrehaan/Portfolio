@@ -9,7 +9,7 @@ export default function Skills() {
       <SectionHeading
         label="skills"
         title="Tech stack"
-        subtitle="Click the core to see the tools I use to build, train and ship AI systems."
+        subtitle="The tools I use to build, train and ship AI systems."
       />
 
       <motion.div
@@ -22,14 +22,20 @@ export default function Skills() {
         <SkillWeb className="h-[580px] w-full md:h-[560px]" />
       </motion.div>
 
-      {/* The web is drawn on a canvas, so screen readers get the same skills as a list */}
-      <div className="sr-only">
+      {/*
+        The same skills as a plain list. On phones it is shown under the web (where the web
+        only lists the groups until one is tapped), so a quick skim shows everything. On larger
+        screens the open web already shows every skill, so the list is kept for screen readers.
+      */}
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 md:sr-only">
         {skillGroups.map((g) => (
-          <div key={g.title}>
-            <h3>{g.title}</h3>
-            <ul>
+          <div key={g.title} className="glass rounded-xl p-4">
+            <h3 className="font-mono text-[11px] uppercase tracking-wider text-cyan-neon">{g.title}</h3>
+            <ul className="mt-2.5 flex flex-wrap gap-1.5">
               {g.skills.map((s) => (
-                <li key={s}>{s}</li>
+                <li key={s} className="rounded-full border border-white/10 px-2.5 py-0.5 text-[13px] text-slate-300">
+                  {s}
+                </li>
               ))}
             </ul>
           </div>
