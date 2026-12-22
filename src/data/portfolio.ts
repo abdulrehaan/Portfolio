@@ -205,6 +205,7 @@ export const projects: Project[] = [
     metric: { value: "~40%", label: "less manual writing time" },
     tech: ["Gemini API", "Groq", "Prompt Engineering", "Streamlit", "Python"],
     icon: "pen",
+    links: [{ kind: "code", href: "https://github.com/abdulrehaan/GC" }],
     card: {
       kind: "system",
       overview:
