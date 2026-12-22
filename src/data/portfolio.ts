@@ -50,12 +50,11 @@ export const experience = [
     period: "Sep 2026 – Present",
     current: true,
     points: [
-      "Building RoadGuard AI: a YOLO11n computer-vision system that detects potholes and road hazards in images, video and live feeds, scores their risk and reports them (test mAP50 0.599 across 6 countries).",
-      "Built the admin portal backend for Tuggle, a social discovery app: role-based access control, TOTP multi-factor auth with lockout, audit logging, and moderation views for users, reports, plans, reviews, photos and analytics.",
-      "Shipped Tuggle mobile features in Expo / React Native: meetup scheduling (clash handling, reject or suggest a new time, invite expiry, cancellation reasons), map directions to venues, and star ratings with private notes for moderators.",
-      "Redesigned the Home and Discover screens, fixed Android-specific bugs, and rolled out the app's new brand copy and typography as part of the product team.",
+      "Developing computer-vision models for real-world detection tasks.",
+      "Training, evaluating and integrating AI models into client products.",
+      "Collaborating with the engineering team to take AI features from prototype to production.",
     ],
-    tech: ["YOLO11", "PyTorch", "FastAPI", "PostgreSQL", "Expo / React Native"],
+    tech: ["Python", "YOLO11", "PyTorch", "Computer Vision"],
   },
   {
     role: "Data Science Intern",

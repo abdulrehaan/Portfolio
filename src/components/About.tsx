@@ -21,8 +21,8 @@ export default function About() {
               My work spans <span className="text-cyan-neon">computer vision</span> (YOLO, VGG16, CNNs),{" "}
               <span className="text-violet-neon">generative AI</span> (LLM APIs and prompt engineering) and{" "}
               <span className="text-pink-neon">data analytics</span> (Pandas, Power BI). Today I&apos;m an{" "}
-              <span className="text-white">AI Intern at Altaric Consulting</span>, building computer-vision and
-              product features, after internships at Shadowfox and CodSoft where I shipped models with 90%+ accuracy.
+              <span className="text-white">AI Intern at Altaric Consulting</span>, working on computer vision and
+              applied AI, after internships at Shadowfox and CodSoft where I shipped models with 90%+ accuracy.
             </p>
           </div>
 
