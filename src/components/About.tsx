@@ -13,7 +13,7 @@ const BIO: Seg[][] = [
     { id: "name", text: profile.name, tone: "white" },
     ", an ",
     { id: "ai", text: "AI engineer", tone: "soft" },
-    " finishing my B.Tech in Artificial Intelligence. I like the whole lifecycle of an ML system: cleaning messy data, training and tuning models, and wrapping them in something people can use.",
+    " with a B.Tech in Artificial Intelligence. I like the whole lifecycle of an ML system: cleaning messy data, training and tuning models, and wrapping them in something people can use.",
   ],
   [
     "My work spans ",
