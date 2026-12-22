@@ -1,10 +1,30 @@
 import { useCallback, useRef, useState, type MouseEvent } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowUpRight, Car, Eye, FileText, PenTool, ScanEye, type LucideIcon } from "lucide-react";
-import type { Project } from "../data/portfolio";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Car,
+  Code2,
+  Eye,
+  FileText,
+  Globe,
+  Lock,
+  PenTool,
+  Play,
+  ScanEye,
+  type LucideIcon,
+} from "lucide-react";
+import type { Project, ProjectLink } from "../data/portfolio";
 import ModelCardDialog from "./ModelCardDialog";
 
 const icons: Record<Project["icon"], LucideIcon> = { scan: ScanEye, pen: PenTool, eye: Eye, car: Car };
+
+const linkKinds: Record<ProjectLink["kind"], { label: string; Icon: LucideIcon }> = {
+  live: { label: "Live", Icon: Globe },
+  code: { label: "Code", Icon: Code2 },
+  demo: { label: "Demo", Icon: Play },
+  "case-study": { label: "Case study", Icon: BookOpen },
+};
 
 /** Project card with 3D tilt and a spotlight that follows the cursor. */
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -75,16 +95,24 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             {project.title}
           </h3>
           <p className="mt-1 text-sm text-slate-300">{project.tagline}</p>
-          <p className="mt-4 text-sm leading-relaxed text-slate-400">{project.description}</p>
-
-          <ul className="mt-5 space-y-2">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex gap-2 text-sm text-slate-400">
-                <span className="font-mono text-cyan-neon">▹</span>
-                {h}
-              </li>
+          <dl className="mt-5 space-y-3">
+            {(
+              [
+                ["Problem", project.problem],
+                ["Built", project.built],
+                ["Impact", project.impact],
+              ] as const
+            ).map(([label, text]) => (
+              <div key={label} className="sm:grid sm:grid-cols-[4.75rem_1fr] sm:gap-3">
+                <dt className="font-mono sm:pt-0.5 text-[11px] uppercase tracking-wider text-violet-neon">{label}</dt>
+                <dd
+                  className={`text-sm leading-relaxed ${label === "Impact" ? "font-medium text-slate-200" : "text-slate-400"}`}
+                >
+                  {text}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
 
           <div className="mt-6 flex flex-wrap gap-2">
             {project.tech.map((t) => (
@@ -97,16 +125,41 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             ))}
           </div>
 
-          {project.card && (
-            <button
-              type="button"
-              onClick={() => setCardOpen(true)}
-              className="group/btn mt-6 inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]"
-            >
-              <FileText className="h-4 w-4" />
-              View {project.card.kind === "model" ? "model" : "system"} card
-              <ArrowUpRight className="h-3.5 w-3.5 transition group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-            </button>
+          {(project.card || project.links?.length || project.note) && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {project.card && (
+                <button
+                  type="button"
+                  onClick={() => setCardOpen(true)}
+                  className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]"
+                >
+                  <FileText className="h-4 w-4" />
+                  View {project.card.kind === "model" ? "model" : "system"} card
+                  <ArrowUpRight className="h-3.5 w-3.5 transition group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                </button>
+              )}
+              {project.links?.map((l) => {
+                const { label, Icon: LinkIcon } = linkKinds[l.kind];
+                return (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-xs text-slate-300 transition hover:border-violet-neon hover:text-violet-neon"
+                  >
+                    <LinkIcon className="h-3.5 w-3.5" />
+                    {label}
+                  </a>
+                );
+              })}
+              {project.note && (
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+                  <Lock className="h-3.5 w-3.5" />
+                  {project.note}
+                </span>
+              )}
+            </div>
           )}
         </div>
       </motion.article>

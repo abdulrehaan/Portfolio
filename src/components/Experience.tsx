@@ -5,6 +5,28 @@ import { experience } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "May 2025 – Jun 2025" → "2 mo"; "Present" counts up to this month. Both end months count. */
+function duration(period: string) {
+  const [start, end] = period.split(/\s*[–-]\s*/);
+  const parse = (s: string) => {
+    if (/present/i.test(s)) {
+      const now = new Date();
+      return now.getFullYear() * 12 + now.getMonth();
+    }
+    const [mon, year] = s.trim().split(/\s+/);
+    const m = MONTHS.indexOf(mon.slice(0, 3));
+    return m < 0 || !year ? NaN : Number(year) * 12 + m;
+  };
+  const months = parse(end) - parse(start) + 1;
+  if (!Number.isFinite(months) || months < 1) return null;
+  if (months < 12) return `${months} mo`;
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  return m ? `${y} yr ${m} mo` : `${y} yr`;
+}
+
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
   // The timeline line "charges up" as the section scrolls through the viewport
@@ -44,7 +66,20 @@ export default function Experience() {
                     data-cursor="hover"
                     className="glass hud group rounded-2xl p-7 transition duration-500 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(168,85,247,0.15)]"
                   >
-                    <p className="font-mono text-xs text-cyan-neon">{job.period}</p>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                      <span className="text-cyan-neon">{job.period}</span>
+                      {job.current ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-emerald-300">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                          Now
+                        </span>
+                      ) : (
+                        <span className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-slate-500">
+                          Past
+                        </span>
+                      )}
+                      {duration(job.period) && <span className="text-slate-500">· {duration(job.period)}</span>}
+                    </div>
                     <h3 className="mt-2 text-xl font-semibold text-white">
                       {job.role} <span className="text-violet-neon">@ {job.company}</span>
                     </h3>
@@ -56,6 +91,18 @@ export default function Experience() {
                         </li>
                       ))}
                     </ul>
+                    {job.tech && (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {job.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] text-slate-400 transition group-hover:border-violet-neon/40 group-hover:text-slate-200"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </Reveal>
               </div>

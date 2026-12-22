@@ -106,15 +106,19 @@ export type ModelCard = {
   limitations: CardNote[];
 };
 
+export type ProjectLink = { kind: "live" | "code" | "demo" | "case-study"; href: string };
+
 export type Project = {
   title: string;
   tagline: string;
-  description: string;
-  highlights: string[];
+  problem: string; // why it was needed
+  built: string; // what was built
+  impact: string; // the measurable result
   metric: { value: string; label: string };
   tech: string[];
   icon: "scan" | "pen" | "eye" | "car";
-  link?: string;
+  links?: ProjectLink[];
+  note?: string; // small label, e.g. why there is no code link
   card?: ModelCard;
 };
 
@@ -122,13 +126,11 @@ export const projects: Project[] = [
   {
     title: "RoadGuard AI",
     tagline: "Pothole & road-damage detection with computer vision",
-    description:
-      "An end-to-end system that detects potholes and road cracks in images, video and live camera feeds, scores their risk and tracks them over time.",
-    highlights: [
-      "YOLO11n model trained on 27k road images from 7 countries",
-      "Image, video and live inference with risk levels and hazard tracking",
-      "Database-backed dashboard with PDF/CSV hazard reports and Windows packaging",
-    ],
+    problem: "Potholes and road cracks are usually spotted and reported by hand, which is slow and inconsistent.",
+    built:
+      "A YOLO11n detector trained on 27k road images from 7 countries, with image, video and live inference, risk scoring, hazard tracking and a dashboard that exports PDF/CSV reports.",
+    impact: "0.611 test mAP50 across 4 damage types, running at ~11 FPS on a laptop CPU with no GPU.",
+    note: "Client project · code confidential",
     metric: { value: "0.611", label: "test mAP50 · 7 countries" },
     tech: ["YOLO11 · Ultralytics", "PyTorch", "OpenCV", "Streamlit", "SQLite"],
     icon: "scan",
@@ -176,13 +178,10 @@ export const projects: Project[] = [
   {
     title: "GenCopy",
     tagline: "AI-powered marketing content generator",
-    description:
-      "A generative-AI tool that writes marketing copy from a short brief, using LLM APIs and engineered prompts for relevant, on-brand output.",
-    highlights: [
-      "Cut manual content-creation time by about 40%",
-      "Prompt-engineering techniques for consistent, relevant output",
-      "Rule-based post-processing plus AI product-image generation in a Streamlit studio",
-    ],
+    problem: "Writing marketing copy by hand for every product and campaign takes a lot of time.",
+    built:
+      "A Streamlit studio that turns a short brief into copy using Gemini and Groq LLMs, engineered prompts and rule-based clean-up, plus AI-generated product images.",
+    impact: "Cut manual content-creation time by about 40%.",
     metric: { value: "~40%", label: "less manual writing time" },
     tech: ["Gemini API", "Groq", "Prompt Engineering", "Streamlit", "Python"],
     icon: "pen",
@@ -211,13 +210,10 @@ export const projects: Project[] = [
   {
     title: "Driver Drowsiness Detection",
     tagline: "Real-time fatigue alerts with VGG16",
-    description:
-      "A real-time system that watches a driver's eyes through a camera and raises an alert when signs of drowsiness appear.",
-    highlights: [
-      "Transfer learning on VGG16 cut training time by 40%",
-      "False alerts reduced by 25%",
-      "Real-time detection on a live video feed",
-    ],
+    problem: "Drowsy drivers often don't notice their own fatigue until it is too late.",
+    built:
+      "A real-time system that watches the driver's eyes through a camera, classifies them with a VGG16 model fine-tuned by transfer learning, and sounds an alert.",
+    impact: "~92% accuracy and 25% fewer false alerts, with 40% less training time thanks to transfer learning.",
     metric: { value: "~92%", label: "detection accuracy" },
     tech: ["VGG16", "CNN", "Transfer Learning", "Python"],
     icon: "eye",
@@ -252,13 +248,10 @@ export const projects: Project[] = [
   {
     title: "Obstacle-Avoidance Surveillance Vehicle",
     tagline: "Autonomous sensor-driven robot",
-    description:
-      "An autonomous vehicle that navigates on its own with sensor-based obstacle avoidance and streams real-time surveillance.",
-    highlights: [
-      "Sensor-based self-navigation with reliable obstacle detection",
-      "Real-time monitoring feed",
-      "Hardware + software integration end to end",
-    ],
+    problem: "A surveillance robot is only useful if it can move around an area without someone steering it.",
+    built:
+      "An autonomous vehicle with sensor-based obstacle avoidance that streams a live monitoring feed, with the hardware and software integrated end to end.",
+    impact: "Navigates on its own, reacting to obstacles in real time while streaming video.",
     metric: { value: "Real-time", label: "obstacle response" },
     tech: ["Embedded Systems", "Sensors", "Robotics"],
     icon: "car",
