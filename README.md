@@ -1,7 +1,7 @@
 # Mohammed Abdul Rehaan · AI Engineer Portfolio
 
 My personal portfolio site. I'm an AI engineer working in computer vision, generative AI and data analytics.
-The site has a futuristic, neural-network theme and is built with React, TypeScript and Three.js.
+The site has a futuristic, neural-network theme and is built with React and TypeScript.
 
 **Live site: [abdulrehaan.vercel.app](https://abdulrehaan.vercel.app/)**
 
@@ -11,7 +11,7 @@ The site has a futuristic, neural-network theme and is built with React, TypeScr
 
 | Section | Content |
 | --- | --- |
-| Hero | Interactive 3D neural network, animated taglines, links to resume, LinkedIn and GitHub |
+| Hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", and links to projects, resume, LinkedIn and GitHub |
 | About | A bio that lights up word by word like an attention model, education, and stat cards with animated mini-charts |
 | Skills | An interactive neural web: click the core and it bursts out into skill groups and skills |
 | Experience | Career drawn as a training-loss curve that draws itself as you scroll; each internship is a checkpoint, and each card has an animated background showing that kind of work |
@@ -24,19 +24,18 @@ The site has a futuristic, neural-network theme and is built with React, TypeScr
 - **Framework:** React 19 + TypeScript, built with Vite
 - **Styling:** Tailwind CSS v4
 - **Animation:** Motion (scroll reveals, parallax, hover effects)
-- **3D:** Three.js via React Three Fiber
 - **Icons:** Lucide
 
 ## Features
 
-- 3D neural-network hero that reacts to the mouse
-- "Decoding" tagline animation, scroll-progress bar and hero parallax
+- Black-and-white portrait hero that fades smoothly into the page
+- Scroll-progress bar and hero parallax
 - Scroll-triggered reveals, count-up stats and a timeline that fills as you scroll
 - Skill web drawn on a canvas, with data pulses, hover highlighting and a phone layout
 - Model cards that open in a dialog, with score bars for evaluation metrics
 - Project cards with 3D tilt and a cursor spotlight, magnetic buttons, glitch nav links and a custom neon cursor
 - Responsive layout with a mobile menu
-- Honours `prefers-reduced-motion`: the 3D scene and heavy animations are turned off
+- Honours `prefers-reduced-motion`: heavy animations are turned off
 
 ## Running it locally
 
