@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-void: #05060a;
+  --color-panel: #0b0e17;
+  --color-cyan-neon: #22d3ee;
+  --color-violet-neon: #a855f7;
+  --color-pink-neon: #f472b6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-void);
+}
+
+body {
+  @apply bg-void text-slate-200 font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(34 211 238 / 0.35);
+  color: white;
+}
+
+/* Thin neon scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-cyan-neon), var(--color-violet-neon));
+  border-radius: 8px;
+}
+
+/* Fixed background: faint grid with a radial fade */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(34 211 238 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 211 238 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+/* CRT scanlines over the whole page */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgb(255 255 255 / 0.018) 3px,
+    transparent 4px
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-cyan-neon), var(--color-violet-neon), var(--color-pink-neon));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.glass {
+  background: linear-gradient(145deg, rgb(15 20 35 / 0.72), rgb(8 10 18 / 0.55));
+  border: 1px solid rgb(148 163 184 / 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* HUD corner brackets */
+.hud {
+  position: relative;
+}
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-cyan-neon);
+  opacity: 0.7;
+  transition: all 0.35s ease;
+  pointer-events: none;
+}
+.hud::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.hud::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+.hud:hover::before,
+.hud:hover::after {
+  width: 28px;
+  height: 28px;
+  opacity: 1;
+  border-color: var(--color-violet-neon);
+}
+
+/* Glitch effect for nav links on hover */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch:hover::before {
+  opacity: 0.8;
+  color: var(--color-cyan-neon);
+  animation: glitch-a 0.35s steps(2) infinite;
+}
+.glitch:hover::after {
+  opacity: 0.8;
+  color: var(--color-pink-neon);
+  animation: glitch-b 0.35s steps(2) infinite;
+}
+@keyframes glitch-a {
+  0% { transform: translate(0); clip-path: inset(0 0 60% 0); }
+  50% { transform: translate(-2px, -1px); clip-path: inset(40% 0 20% 0); }
+  100% { transform: translate(2px, 1px); clip-path: inset(70% 0 0 0); }
+}
+@keyframes glitch-b {
+  0% { transform: translate(0); clip-path: inset(60% 0 0 0); }
+  50% { transform: translate(2px, 1px); clip-path: inset(10% 0 60% 0); }
+  100% { transform: translate(-2px, -1px); clip-path: inset(0 0 70% 0); }
+}
+
+/* Blinking terminal caret */
+.caret::after {
+  content: "▋";
+  margin-left: 2px;
+  color: var(--color-cyan-neon);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.glow-cyan {
+  box-shadow: 0 0 0 1px rgb(34 211 238 / 0.4), 0 0 24px rgb(34 211 238 / 0.25);
+}
+
+/* Hide the native cursor only on devices with a fine pointer, where CursorGlow is active */
+@media (pointer: fine) {
+  .custom-cursor,
+  .custom-cursor a,
+  .custom-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gradient,
+  .caret::after {
+    animation: none;
+  }
+}
