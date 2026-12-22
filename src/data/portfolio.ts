@@ -27,20 +27,30 @@ export const stats = [
   { value: 8.16, suffix: "", label: "CGPA · B.Tech AI", decimals: 2 },
 ];
 
+// `short` is the label used on small screens, where the full title doesn't fit.
 export const skillGroups = [
-  { title: "Languages", icon: "code", skills: ["Python", "Java", "SQL"] },
+  { title: "Languages & Frameworks", short: "Code", skills: ["Python", "SQL", "PyTorch", "OpenCV"] },
   {
-    title: "Machine & Deep Learning",
-    icon: "brain",
-    skills: ["Supervised Learning", "Unsupervised Learning", "CNN", "YOLO11", "VGG16", "MobileNetV2", "Transfer Learning"],
+    title: "Machine Learning",
+    short: "ML",
+    skills: ["Supervised Learning", "Unsupervised Learning", "Feature Engineering", "ML Pipelines", "Model Evaluation"],
   },
-  { title: "Generative AI", icon: "sparkles", skills: ["LLM APIs", "Prompt Engineering", "AI Automation"] },
-  { title: "Data & Analytics", icon: "database", skills: ["Pandas", "NumPy", "Matplotlib", "Power BI", "Excel"] },
   {
-    title: "Tools",
-    icon: "terminal",
-    skills: ["GitHub", "n8n", "Jupyter", "Google Colab", "Kaggle", "Streamlit"],
+    title: "Computer Vision",
+    short: "Vision",
+    skills: ["Object Detection", "YOLO11", "CNN", "VGG16", "MobileNetV2", "Transfer Learning"],
   },
+  {
+    title: "Generative AI",
+    short: "GenAI",
+    skills: ["LLM APIs", "Prompt Engineering", "Gemini API", "Groq", "AI Automation"],
+  },
+  {
+    title: "Data & Analytics",
+    short: "Data",
+    skills: ["Pandas", "NumPy", "Data Cleaning", "EDA", "Matplotlib", "Power BI", "Excel"],
+  },
+  { title: "Tools", short: "Tools", skills: ["GitHub", "Streamlit", "n8n", "Jupyter", "Google Colab", "Kaggle", "SQLite"] },
 ];
 
 export const experience = [
