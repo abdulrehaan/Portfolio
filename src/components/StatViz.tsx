@@ -6,7 +6,7 @@ export type VizKind = "ring" | "grid" | "bars" | "arc";
 
 const CYAN = "#22d3ee";
 const VIOLET = "#a855f7";
-const PINK = "#f472b6";
+const GREY = "#475569";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Seeded random numbers, so the scattered dots look the same on every visit. */
@@ -16,7 +16,7 @@ function rng(seed: number) {
 
 type VizProps = { on: boolean; reduced: boolean };
 
-// ---------- 92% accuracy: a ring that fills, with 25 ticks (each 4%): correct in cyan, wrong in pink ----------
+// ---------- 92% accuracy: a ring that fills, with 25 ticks (each 4%): correct in cyan, wrong in grey ----------
 function Ring({ on, reduced }: VizProps) {
   const ticks = 25;
   const r = 30;
@@ -40,7 +40,7 @@ function Ring({ on, reduced }: VizProps) {
               y1={42 + s * 37}
               x2={42 + c * 40.5}
               y2={42 + s * 40.5}
-              stroke={correct ? CYAN : PINK}
+              stroke={correct ? CYAN : GREY}
               strokeWidth="2"
               strokeLinecap="round"
               initial={reduced ? false : { opacity: 0.12 }}
@@ -69,7 +69,7 @@ function Ring({ on, reduced }: VizProps) {
           <span className="h-1.5 w-1.5 rounded-full bg-cyan-neon" /> correct
         </p>
         <p className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-pink-neon" /> wrong
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-600" /> wrong
         </p>
         <p className="flex items-center gap-1.5 text-slate-600">
           <Eye className="h-3 w-3" /> eye state
@@ -120,7 +120,7 @@ function Grid({ on, reduced }: VizProps) {
           <motion.circle
             key={i}
             r="2.2"
-            initial={reduced ? false : { cx: d.sx, cy: d.sy, fill: d.dirty ? PINK : "#64748b", opacity: 0.55 }}
+            initial={reduced ? false : { cx: d.sx, cy: d.sy, fill: d.dirty ? VIOLET : "#64748b", opacity: 0.55 }}
             animate={on || reduced ? { cx: d.gx, cy: d.gy, fill: d.tone, opacity: 0.9 } : undefined}
             // each column is cleaned as the sweep passes it
             transition={{ delay: 0.3 + (d.col / COLS) * 1.6, duration: 0.5, ease: EASE }}
@@ -128,7 +128,7 @@ function Grid({ on, reduced }: VizProps) {
         ))}
       </svg>
       <p className="mt-2 font-mono text-[10px] text-slate-500">
-        <span className="text-pink-neon">●</span> messy → <span className="text-cyan-neon">●</span> clean
+        <span className="text-violet-neon">●</span> messy → <span className="text-cyan-neon">●</span> clean
         <span className="block text-slate-400">−30% inconsistencies</span>
       </p>
     </div>
@@ -156,7 +156,7 @@ function Bars({ on, reduced }: VizProps) {
             />
             {r.note && (
               <motion.span
-                className="absolute top-1/2 -translate-y-1/2 pl-2 text-pink-neon"
+                className="absolute top-1/2 -translate-y-1/2 pl-2 text-violet-neon"
                 style={{ left: `${r.w * 100}%` }}
                 initial={reduced ? false : { opacity: 0 }}
                 animate={on || reduced ? { opacity: 1 } : undefined}

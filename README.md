@@ -16,7 +16,7 @@ The site has a futuristic, neural-network theme and is built with React and Type
 | Skills | An interactive neural web: click the core and it bursts out into skill groups and skills |
 | Experience | Career drawn as a training-loss curve that draws itself as you scroll; each internship is a checkpoint, and each card has an animated background showing that kind of work |
 | Projects | Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations) |
-| Certifications | Courses and certificates |
+| Certifications | Courses and certificates that spiral out from the centre over a slowly turning spiral |
 | Contact | Email (with a copy button), LinkedIn and GitHub |
 
 ## Tech stack

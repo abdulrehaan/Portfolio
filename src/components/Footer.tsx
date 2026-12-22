@@ -8,8 +8,8 @@ export default function Footer() {
           © {new Date().getFullYear()} {profile.name}
         </p>
         <p>
-          Built with <span className="text-cyan-neon">React</span> · <span className="text-violet-neon">Three.js</span> ·{" "}
-          <span className="text-pink-neon">Motion</span>
+          Built with <span className="text-cyan-neon">React</span> · <span className="text-blue-neon">Tailwind</span> ·{" "}
+          <span className="text-violet-neon">Motion</span>
         </p>
       </div>
     </footer>

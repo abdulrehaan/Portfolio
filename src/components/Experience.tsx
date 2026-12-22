@@ -41,7 +41,7 @@ function duration(period: string) {
   return m ? `${y} yr ${m} mo` : `${y} yr`;
 }
 
-const ACCENT = { vision: "34,211,238", data: "168,85,247", ml: "244,114,182" } as const;
+const ACCENT = { vision: "34,211,238", data: "168,85,247", ml: "96,165,250" } as const;
 
 /** True on screens wide enough for the side-by-side layout. */
 function useIsDesktop() {

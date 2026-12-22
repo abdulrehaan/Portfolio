@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { skillGroups } from "../data/portfolio";
 
-// One colour per skill group, sampled from the site's cyan -> violet -> pink theme.
+// One colour per skill group, sampled from the site's cyan -> blue -> violet theme.
 const GROUP_COLORS: [number, number, number][] = [
   [34, 211, 238],
+  [56, 189, 248],
   [96, 165, 250],
   [129, 140, 248],
   [168, 85, 247],
-  [217, 70, 239],
-  [244, 114, 182],
+  [192, 132, 252],
 ];
 const rgba = (c: number[], a: number) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${a})`;
 

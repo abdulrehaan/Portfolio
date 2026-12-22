@@ -5,7 +5,7 @@ export type BackdropKind = "vision" | "data" | "ml";
 
 const CYAN = "34,211,238";
 const VIOLET = "168,85,247";
-const PINK = "244,114,182";
+const BLUE = "96,165,250";
 
 /** Small seeded random generator, so every visit draws the same scene. */
 function rng(seed: number) {
@@ -73,7 +73,7 @@ function drawVision(ctx: CanvasRenderingContext2D, w: number, h: number, t: numb
     const bh = b.h * h;
     const a = scan >= by ? clamp(1 - (scan - by) / (h * 0.9)) : 0;
     if (a <= 0.01) continue;
-    const c = b.label === "pothole" ? PINK : CYAN;
+    const c = b.label === "pothole" ? VIOLET : CYAN;
     const k = Math.min(bw, bh) * 0.3;
     ctx.strokeStyle = `rgba(${c},${0.9 * a})`;
     ctx.lineWidth = 1.5;
@@ -122,7 +122,7 @@ function drawData(ctx: CanvasRenderingContext2D, w: number, h: number, t: number
     g.addColorStop(1, `rgba(${VIOLET},0.04)`);
     ctx.fillStyle = g;
     ctx.fillRect(x, base - bh, bw, bh);
-    ctx.fillStyle = `rgba(${PINK},0.7)`;
+    ctx.fillStyle = `rgba(${CYAN},0.7)`;
     ctx.fillRect(x, base - bh, bw, 2);
     tops.push([x + bw / 2, base - bh - 10]);
   }
@@ -177,7 +177,7 @@ function drawMl(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, 
   const L = Math.max(w, h) * 1.5;
 
   // shade one side of the boundary
-  ctx.fillStyle = `rgba(${PINK},0.05)`;
+  ctx.fillStyle = `rgba(${BLUE},0.05)`;
   ctx.beginPath();
   ctx.moveTo(cx - dx * L, cy - dy * L);
   ctx.lineTo(cx + dx * L, cy + dy * L);
@@ -188,7 +188,7 @@ function drawMl(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, 
 
   // the decision line
   ctx.setLineDash([6, 6]);
-  ctx.strokeStyle = `rgba(${PINK},0.6)`;
+  ctx.strokeStyle = `rgba(${BLUE},0.6)`;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(cx - dx * L, cy - dy * L);
@@ -201,7 +201,7 @@ function drawMl(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, 
     const y = p.y * h + 3 * Math.cos(t * 0.7 + p.ph);
     const side = (x - cx) * dy - (y - cy) * dx; // which side of the line
     const pred = side > 0 ? 0 : 1;
-    const c = pred ? PINK : CYAN;
+    const c = pred ? VIOLET : CYAN;
     ctx.fillStyle = `rgba(${c},0.75)`;
     ctx.beginPath();
     ctx.arc(x, y, 2.6, 0, Math.PI * 2);

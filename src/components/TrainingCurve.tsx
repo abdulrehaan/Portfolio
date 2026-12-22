@@ -98,7 +98,7 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Career shown as a training curve">
       <defs>
         <linearGradient id="tc-stroke" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0%" stopColor="#f472b6" />
+          <stop offset="0%" stopColor="#60a5fa" />
           <stop offset="50%" stopColor="#a855f7" />
           <stop offset="100%" stopColor="#22d3ee" />
         </linearGradient>

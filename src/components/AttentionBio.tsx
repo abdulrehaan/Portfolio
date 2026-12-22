@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 
-export type Tone = "cyan" | "violet" | "pink" | "white" | "soft";
+export type Tone = "cyan" | "violet" | "blue" | "white" | "soft";
 /** A plain run of text, or a key phrase that lights up and can be linked to other phrases. */
 export type Seg = string | { id: string; text: string; tone: Tone };
 export type Link = { from: string; to: string; tone: Tone };
@@ -9,14 +9,14 @@ export type Link = { from: string; to: string; tone: Tone };
 const TONE_CLASS: Record<Tone, string> = {
   cyan: "text-cyan-neon [text-shadow:0_0_14px_rgba(34,211,238,0.45)]",
   violet: "text-violet-neon [text-shadow:0_0_14px_rgba(168,85,247,0.45)]",
-  pink: "text-pink-neon [text-shadow:0_0_14px_rgba(244,114,182,0.45)]",
+  blue: "text-blue-neon [text-shadow:0_0_14px_rgba(96,165,250,0.45)]",
   white: "text-white",
   soft: "text-slate-200",
 };
 const TONE_RGB: Record<Tone, string> = {
   cyan: "34,211,238",
   violet: "168,85,247",
-  pink: "244,114,182",
+  blue: "96,165,250",
   white: "226,232,240",
   soft: "148,163,184",
 };

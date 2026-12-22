@@ -8,7 +8,7 @@
   --color-panel: #0b0e17;
   --color-cyan-neon: #22d3ee;
   --color-violet-neon: #a855f7;
-  --color-pink-neon: #f472b6;
+  --color-blue-neon: #60a5fa;
 }
 
 html {
@@ -59,7 +59,15 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-cyan-neon), var(--color-violet-neon), var(--color-pink-neon));
+  /* Starts and ends on the same colour, so the shimmer loops with no visible seam. */
+  background: linear-gradient(
+    90deg,
+    var(--color-cyan-neon),
+    var(--color-blue-neon),
+    var(--color-violet-neon),
+    var(--color-blue-neon),
+    var(--color-cyan-neon)
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -134,7 +142,7 @@ body {
 }
 .glitch:hover::after {
   opacity: 0.8;
-  color: var(--color-pink-neon);
+  color: var(--color-violet-neon);
   animation: glitch-b 0.35s steps(2) infinite;
 }
 @keyframes glitch-a {

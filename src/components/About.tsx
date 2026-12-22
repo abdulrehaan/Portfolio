@@ -25,7 +25,7 @@ const BIO: Seg[][] = [
     " (",
     { id: "genTools", text: "LLM APIs and prompt engineering", tone: "soft" },
     ") and ",
-    { id: "data", text: "data analytics", tone: "pink" },
+    { id: "data", text: "data analytics", tone: "blue" },
     " (",
     { id: "dataTools", text: "Pandas, Power BI", tone: "soft" },
     "). Today I'm an ",
@@ -43,7 +43,7 @@ const LINKS: Link[] = [
   { from: "name", to: "ai", tone: "cyan" },
   { from: "cv", to: "cvTools", tone: "cyan" },
   { from: "gen", to: "genTools", tone: "violet" },
-  { from: "data", to: "dataTools", tone: "pink" },
+  { from: "data", to: "dataTools", tone: "blue" },
   { from: "role", to: "cv2", tone: "cyan" },
 ];
 
