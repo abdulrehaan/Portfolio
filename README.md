@@ -14,7 +14,7 @@ The site has a futuristic, neural-network theme and is built with React, TypeScr
 | Hero | Interactive 3D neural network, animated taglines, links to resume, LinkedIn and GitHub |
 | About | Background, education and key stats |
 | Skills | An interactive neural web: click the core and it bursts out into skill groups and skills |
-| Experience | A timeline of internships that fills in as you scroll, with current / past badges and durations |
+| Experience | Career drawn as a training-loss curve that draws itself as you scroll; each internship is a checkpoint, and each card has an animated background showing that kind of work |
 | Projects | Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations) |
 | Certifications | Courses and certificates |
 | Contact | Email (with a copy button), LinkedIn and GitHub |

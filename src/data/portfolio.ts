@@ -53,12 +53,23 @@ export const skillGroups = [
   { title: "Tools", short: "Tools", skills: ["GitHub", "Streamlit", "n8n", "Jupyter", "Google Colab", "Kaggle", "SQLite"] },
 ];
 
-export const experience = [
+// `visual` picks the animated background of the card: vision = detection boxes over a road,
+// data = rising charts, ml = points split by a decision line.
+export const experience: {
+  role: string;
+  company: string;
+  period: string;
+  current?: boolean;
+  visual: "vision" | "data" | "ml";
+  points: string[];
+  tech?: string[];
+}[] = [
   {
     role: "AI Intern",
     company: "Altaric Consulting",
     period: "Sep 2026 – Present",
     current: true,
+    visual: "vision",
     points: [
       "Developing computer-vision models for real-world detection tasks.",
       "Training, evaluating and integrating AI models into client products.",
@@ -70,6 +81,7 @@ export const experience = [
     role: "Data Science Intern",
     company: "Shadowfox",
     period: "May 2025 – Jun 2025",
+    visual: "data",
     points: [
       "Cleaned and processed datasets with 10,000+ records, reducing inconsistencies by 30% and improving data quality.",
       "Performed exploratory data analysis with Pandas & Matplotlib, uncovering trends that improved decision accuracy by ~20%.",
@@ -80,6 +92,7 @@ export const experience = [
     role: "Machine Learning Intern",
     company: "CodSoft",
     period: "Mar 2024 – Apr 2024",
+    visual: "ml",
     points: [
       "Developed ML models for SMS spam detection and fraud classification with 90–95% accuracy.",
       "Designed an end-to-end pipeline (preprocessing → training → evaluation), improving model efficiency by 35%.",
