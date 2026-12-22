@@ -3,6 +3,8 @@
 My personal portfolio site. I'm an AI engineer working in computer vision, generative AI and data analytics.
 The site has a futuristic, neural-network theme and is built with React, TypeScript and Three.js.
 
+**Live site: [abdulrehaan.vercel.app](https://abdulrehaan.vercel.app/)**
+
 [LinkedIn](https://www.linkedin.com/in/mohammed-abdul-rehaan) · [GitHub](https://github.com/abdulrehaan) · [Resume](public/resume.pdf)
 
 ## What's on the site
@@ -11,11 +13,11 @@ The site has a futuristic, neural-network theme and is built with React, TypeScr
 | --- | --- |
 | Hero | Interactive 3D neural network, animated taglines, links to resume, LinkedIn and GitHub |
 | About | Background, education and key stats |
-| Skills | Languages, ML / deep learning, generative AI, data tools |
-| Experience | A timeline of internships that fills in as you scroll |
-| Projects | AI and computer-vision projects with results and tech used |
+| Skills | An interactive neural web: click the core and it bursts out into skill groups and skills |
+| Experience | A timeline of internships that fills in as you scroll, with current / past badges and durations |
+| Projects | Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations) |
 | Certifications | Courses and certificates |
-| Contact | Email, LinkedIn and GitHub |
+| Contact | Email (with a copy button), LinkedIn and GitHub |
 
 ## Tech stack
 
@@ -30,6 +32,8 @@ The site has a futuristic, neural-network theme and is built with React, TypeScr
 - 3D neural-network hero that reacts to the mouse
 - "Decoding" tagline animation, scroll-progress bar and hero parallax
 - Scroll-triggered reveals, count-up stats and a timeline that fills as you scroll
+- Skill web drawn on a canvas, with data pulses, hover highlighting and a phone layout
+- Model cards that open in a dialog, with score bars for evaluation metrics
 - Project cards with 3D tilt and a cursor spotlight, magnetic buttons, glitch nav links and a custom neon cursor
 - Responsive layout with a mobile menu
 - Honours `prefers-reduced-motion`: the 3D scene and heavy animations are turned off
@@ -51,6 +55,7 @@ npm run preview   # serve the production build locally
 public/
   favicon.svg
   resume.pdf            # the resume linked from the site
+  og-image.jpg          # the preview image shown when the link is shared
 src/
   data/portfolio.ts     # all site content: profile, skills, experience, projects, links
   components/           # one component per section, plus shared UI (Reveal, MagneticButton, ...)
@@ -64,7 +69,14 @@ All the text lives in [`src/data/portfolio.ts`](src/data/portfolio.ts). Edit tha
 skills, experience, projects, certifications or links. You don't need to touch any components.
 To update the resume, replace `public/resume.pdf`.
 
+In the model cards, an item marked `todo: true` is a placeholder: it shows in amber when you run `npm run dev`
+and is left out of the live site. Fill in the real value and delete `todo: true` to publish it.
+
 ## Deploying
 
-`vite.config.ts` sets `base: "./"`, so you can upload the built `dist/` folder to any static host
-(GitHub Pages, Vercel, Netlify) without changing anything.
+The site is hosted on Vercel at [abdulrehaan.vercel.app](https://abdulrehaan.vercel.app/). Every push to `main`
+deploys automatically.
+
+`vite.config.ts` sets `base: "./"`, so the built `dist/` folder also works on any other static host
+(GitHub Pages, Netlify) without changes. If the site moves to a new address, update the `og:url`,
+`og:image`, `twitter:image` and `canonical` links in `index.html`.
