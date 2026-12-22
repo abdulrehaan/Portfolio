@@ -20,11 +20,18 @@ export const education = {
   cgpa: "8.16",
 };
 
-export const stats = [
-  { value: 92, suffix: "%", label: "Drowsiness detection accuracy" },
-  { value: 10000, suffix: "+", label: "Records cleaned & analysed" },
-  { value: 40, suffix: "%", label: "Content time saved with GenCopy" },
-  { value: 8.16, suffix: "", label: "CGPA · B.Tech AI", decimals: 2 },
+// `viz` picks the small animated chart on each stat card.
+export const stats: {
+  value: number;
+  suffix: string;
+  label: string;
+  decimals?: number;
+  viz: "ring" | "grid" | "bars" | "arc";
+}[] = [
+  { value: 92, suffix: "%", label: "Drowsiness detection accuracy", viz: "ring" },
+  { value: 10000, suffix: "+", label: "Records cleaned & analysed", viz: "grid" },
+  { value: 40, suffix: "%", label: "Content time saved with GenCopy", viz: "bars" },
+  { value: 8.16, suffix: "", label: "CGPA · B.Tech AI", decimals: 2, viz: "arc" },
 ];
 
 // `short` is the label used on small screens, where the full title doesn't fit.
