@@ -7,7 +7,6 @@ export const profile = {
   // One line under the role in the hero.
   punchline: "I build AI that works outside the notebook, on real roads, real data and real users.",
   // Shown as a small badge above the greeting; set to "" to hide it.
-  availability: "Open to opportunities",
   taglines: ["AI Engineer", "Machine Learning", "Computer Vision", "Generative AI"],
   summary:
     "I build AI systems that turn raw data into decisions: computer-vision models that spot road hazards, deep-learning pipelines for real-time safety, and LLM-powered tools that automate content work. I care about clean data, measurable results and shipping things people can actually use.",

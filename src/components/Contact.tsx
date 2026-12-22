@@ -68,10 +68,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative mx-auto max-w-4xl px-6 py-32 text-center">
       <Reveal>
-        <p className="font-mono text-sm text-cyan-neon">
-          contact
-        </p>
-        <h2 className="mt-4 text-5xl font-bold tracking-tight text-white md:text-6xl">
+        <h2 className="text-5xl font-bold tracking-tight text-white md:text-6xl">
           Let&apos;s build something <span className="text-gradient">intelligent</span>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg text-slate-400">

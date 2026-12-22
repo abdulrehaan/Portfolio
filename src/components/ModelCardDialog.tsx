@@ -88,7 +88,6 @@ export default function ModelCardDialog({ project, open, onClose }: Props) {
   const metrics = keep(card.metrics);
   const intendedUse = keep(card.intendedUse);
   const limitations = keep(card.limitations);
-  const label = card.kind === "model" ? "Model card" : "System card";
 
   // Rendered into <body> so the project card's 3D transforms don't trap the overlay
   return createPortal(
@@ -122,8 +121,7 @@ export default function ModelCardDialog({ project, open, onClose }: Props) {
               <X className="h-5 w-5" />
             </button>
 
-            <p className="font-mono text-xs uppercase tracking-widest text-violet-neon">{label}</p>
-            <h3 id="model-card-title" className="mt-1 pr-10 text-2xl font-bold text-white">
+            <h3 id="model-card-title" className="pr-10 text-2xl font-bold text-white">
               {project.title}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.overview}</p>

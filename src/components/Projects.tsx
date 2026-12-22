@@ -6,7 +6,6 @@ export default function Projects() {
   return (
     <section id="projects" className="relative mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
-        label="projects"
         title="Things I've built"
         subtitle="From computer vision on the road to generative AI for marketing. Hover a card to look closer."
       />

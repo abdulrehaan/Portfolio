@@ -7,7 +7,6 @@ export default function Skills() {
   return (
     <section id="skills" className="relative mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
-        label="skills"
         title="Tech stack"
         subtitle="The tools I use to build, train and ship AI systems."
       />

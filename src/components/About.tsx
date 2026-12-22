@@ -50,7 +50,7 @@ const LINKS: Link[] = [
 export default function About() {
   return (
     <section id="about" className="relative mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading label="about" title="Who I am" />
+      <SectionHeading title="Who I am" />
 
       <div className="grid gap-10 lg:grid-cols-5">
         <Reveal className="lg:col-span-3" x={-40} y={0}>
