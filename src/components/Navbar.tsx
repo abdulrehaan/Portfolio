@@ -39,7 +39,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-end px-6">
         <ul className="hidden items-center gap-8 md:flex">
-          {navLinks.map((l, i) => (
+          {navLinks.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
@@ -48,7 +48,6 @@ export default function Navbar() {
                   active === l.id ? "text-cyan-neon" : "text-slate-400 hover:text-white"
                 }`}
               >
-                <span className="mr-1 text-violet-neon/70">0{i + 1}.</span>
                 {l.label}
                 {active === l.id && (
                   <motion.span
@@ -79,14 +78,13 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden border-t border-white/5 bg-void/95 px-6 backdrop-blur-xl md:hidden"
           >
-            {navLinks.map((l, i) => (
+            {navLinks.map((l) => (
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
                   onClick={() => setOpen(false)}
                   className="block py-3 font-mono text-slate-300 hover:text-cyan-neon"
                 >
-                  <span className="mr-2 text-violet-neon">0{i + 1}.</span>
                   {l.label}
                 </a>
               </li>

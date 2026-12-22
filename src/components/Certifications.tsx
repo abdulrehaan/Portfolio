@@ -76,7 +76,7 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="relative mx-auto max-w-6xl px-6 py-28">
-      <SectionHeading index="05" label="certifications" title="Credentials" />
+      <SectionHeading label="certifications" title="Credentials" />
 
       <div className="relative">
         {/* The spiral: draws itself in, then turns slowly behind the cards. */}
