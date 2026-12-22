@@ -98,9 +98,9 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Career shown as a training curve">
       <defs>
         <linearGradient id="tc-stroke" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0%" stopColor="#60a5fa" />
-          <stop offset="50%" stopColor="#a855f7" />
-          <stop offset="100%" stopColor="#22d3ee" />
+          <stop offset="0%" stopColor="#b0bac5" />
+          <stop offset="50%" stopColor="#7a8998" />
+          <stop offset="100%" stopColor="#edf1f5" />
         </linearGradient>
         <filter id="tc-glow" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="4" />
@@ -130,7 +130,7 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
       </text>
 
       {/* validation curve, faint and dashed */}
-      <path d={g.valD} fill="none" stroke="rgba(168,85,247,0.25)" strokeWidth="1.2" strokeDasharray="4 5" />
+      <path d={g.valD} fill="none" stroke="rgba(122,137,152,0.25)" strokeWidth="1.2" strokeDasharray="4 5" />
 
       {/* training curve: glow underneath, then the line, both drawn by scroll */}
       <motion.path
@@ -153,7 +153,7 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
 
       {/* glowing head riding the tip of the curve */}
       <motion.circle cx={headX} cy={headY} r="4" fill="#fff" style={{ opacity: headOpacity }} />
-      <motion.circle cx={headX} cy={headY} r="10" fill="#22d3ee" opacity="0.25" style={{ opacity: headOpacity }} />
+      <motion.circle cx={headX} cy={headY} r="10" fill="#edf1f5" opacity="0.25" style={{ opacity: headOpacity }} />
 
       {/* checkpoints */}
       {checkpoints.map((c, i) => {
@@ -181,7 +181,7 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
               cx={x}
               cy={y}
               r={isActive ? 6 : 4.5}
-              fill="#05060a"
+              fill="#050506"
               stroke={c.color}
               strokeWidth={isActive ? 3 : 2}
               style={{ transition: "r 0.3s, stroke-width 0.3s" }}
@@ -203,7 +203,7 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
               textAnchor={anchorEnd ? "end" : "start"}
               className={`font-mono ${textSize}`}
               fill={c.color}
-              stroke="#0b0e17"
+              stroke="#0d0e10"
               strokeWidth="4"
               paintOrder="stroke"
             >
@@ -216,7 +216,7 @@ export default function TrainingCurve({ geometry: g, checkpoints, ticks, drawn, 
                 y={y - 28}
                 textAnchor={anchorEnd ? "end" : "start"}
                 className={`font-sans text-[12px] font-semibold ${isActive ? "fill-white" : "fill-slate-400"}`}
-                stroke="#0b0e17"
+                stroke="#0d0e10"
                 strokeWidth="4"
                 paintOrder="stroke"
               >

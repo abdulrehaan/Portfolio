@@ -96,13 +96,13 @@ export default function Certifications() {
             >
               <defs>
                 <linearGradient id="cert-spiral" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#22d3ee" />
-                  <stop offset="50%" stopColor="#60a5fa" />
-                  <stop offset="100%" stopColor="#a855f7" />
+                  <stop offset="0%" stopColor="#edf1f5" />
+                  <stop offset="50%" stopColor="#b0bac5" />
+                  <stop offset="100%" stopColor="#7a8998" />
                 </linearGradient>
                 <radialGradient id="cert-core">
-                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#edf1f5" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#edf1f5" stopOpacity="0" />
                 </radialGradient>
               </defs>
               <circle r="60" fill="url(#cert-core)" opacity="0.5" />
@@ -121,7 +121,7 @@ export default function Certifications() {
                   />
                   {/* A spark travelling outwards along each arm. */}
                   {!reduced && inView && (
-                    <circle r="3.5" fill={i ? "#a855f7" : "#22d3ee"}>
+                    <circle r="3.5" fill={i ? "#7a8998" : "#edf1f5"}>
                       <animateMotion dur="7s" begin={`${1.2 + i * 3.5}s`} repeatCount="indefinite">
                         <mpath href={`#cert-arm-${i}`} />
                       </animateMotion>
@@ -150,7 +150,7 @@ export default function Certifications() {
               </>
             );
             const cls =
-              "glass group flex h-full items-start gap-4 rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)]";
+              "glass group flex h-full items-start gap-4 rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(237,241,245,0.15)]";
             const o = offsets?.[i];
             const path = o ? spiralKeyframes(o.dx, o.dy) : null;
             return (

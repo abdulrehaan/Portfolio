@@ -14,9 +14,9 @@ const LOOP = 7;
 // Shared key times (fractions of the loop) that every animated element follows.
 const K = [0, 0.15, 0.16, 0.19, 0.2, 0.45, 0.47, 0.8, 0.82, 0.95, 0.97, 1];
 
-const CYAN = "#22d3ee";
-const BLUE = "#60a5fa";
-const VIOLET = "#a855f7";
+const CYAN = "#edf1f5";
+const BLUE = "#b0bac5";
+const VIOLET = "#7a8998";
 const MUTED = "#64748b";
 const MID = 74; // vertical centre line the connectors and model blocks sit on
 
@@ -176,16 +176,16 @@ export default function DrowsinessFlow() {
 
         {/* alert badge */}
         <motion.g initial={{ opacity: 0 }} {...alertOpacity}>
-          <rect x="288" y="98" width="148" height="30" rx="8" fill="rgba(168,85,247,0.18)" stroke={VIOLET} strokeWidth="1.2" />
+          <rect x="288" y="98" width="148" height="30" rx="8" fill="rgba(122,137,152,0.18)" stroke={VIOLET} strokeWidth="1.2" />
           {/* bell */}
           <path
             d="M299 120 h13 M301.5 120 v-6 a4 4 0 0 1 8 0 v6 M304.5 122.5 a1.6 1.6 0 0 0 2.2 0"
             fill="none"
-            stroke="#e9d5ff"
+            stroke="#e4e8ec"
             strokeWidth="1.4"
             strokeLinecap="round"
           />
-          <text x="320" y="117" className="font-mono text-[11px] font-bold" fill="#f3e8ff">
+          <text x="320" y="117" className="font-mono text-[11px] font-bold" fill="#f4f6f8">
             DROWSY · ALERT
           </text>
         </motion.g>
