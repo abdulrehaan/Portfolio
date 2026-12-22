@@ -88,6 +88,24 @@ export const experience = [
   },
 ];
 
+/**
+ * Model cards. Anything marked `todo: true` is shown as a "to confirm" placeholder
+ * when you run `npm run dev`, and is left out of the live site (`npm run build`).
+ * Fill in the real value and delete `todo: true` to publish it.
+ */
+export type CardFact = { label: string; value: string; todo?: boolean };
+export type CardMetric = CardFact & { score?: number }; // score 0–1 draws a bar
+export type CardNote = { text: string; todo?: boolean };
+export type ModelCard = {
+  kind: "model" | "system"; // "system" for apps built on someone else's model (e.g. LLM APIs)
+  overview: string;
+  details: CardFact[];
+  data?: CardFact[];
+  metrics: CardMetric[];
+  intendedUse: CardNote[];
+  limitations: CardNote[];
+};
+
 export type Project = {
   title: string;
   tagline: string;
@@ -97,6 +115,7 @@ export type Project = {
   tech: string[];
   icon: "scan" | "pen" | "eye" | "car";
   link?: string;
+  card?: ModelCard;
 };
 
 export const projects: Project[] = [
@@ -113,6 +132,41 @@ export const projects: Project[] = [
     metric: { value: "0.599", label: "test mAP50 · 6 countries" },
     tech: ["YOLO11 · Ultralytics", "PyTorch", "OpenCV", "Streamlit", "SQLite"],
     icon: "scan",
+    card: {
+      kind: "model",
+      overview:
+        "An object-detection model that finds potholes and road hazards in images, video and live camera feeds, then scores and tracks each hazard.",
+      details: [
+        { label: "Architecture", value: "YOLO11n (Ultralytics)" },
+        { label: "Framework", value: "PyTorch" },
+        { label: "Task", value: "Object detection + risk scoring" },
+        { label: "Input", value: "Images, video files, live camera feed" },
+        { label: "Output", value: "Bounding boxes, hazard class, risk level, PDF/CSV reports" },
+        { label: "Classes detected", value: "e.g. pothole, crack, …", todo: true },
+        { label: "Input size", value: "e.g. 640 × 640", todo: true },
+        { label: "Inference speed", value: "e.g. 35 FPS on RTX 3060", todo: true },
+      ],
+      data: [
+        { label: "Coverage", value: "Road images from 6 countries" },
+        { label: "Dataset size", value: "e.g. 12,000 images", todo: true },
+        { label: "Train / val / test split", value: "e.g. 70 / 20 / 10", todo: true },
+        { label: "Source", value: "e.g. RDD2022 + own footage", todo: true },
+      ],
+      metrics: [
+        { label: "mAP50 (test)", value: "0.599", score: 0.599 },
+        { label: "mAP50-95 (test)", value: "—", todo: true },
+        { label: "Precision", value: "—", todo: true },
+        { label: "Recall", value: "—", todo: true },
+      ],
+      intendedUse: [
+        { text: "Detecting and logging potholes and road hazards from images, video and live feeds" },
+        { text: "Ranking hazards by risk level and exporting reports for review" },
+      ],
+      limitations: [
+        { text: "Conditions where accuracy drops, e.g. night, rain, motion blur", todo: true },
+        { text: "Hazard types or road surfaces it was not trained on", todo: true },
+      ],
+    },
   },
   {
     title: "GenCopy",
@@ -127,6 +181,27 @@ export const projects: Project[] = [
     metric: { value: "~40%", label: "less manual writing time" },
     tech: ["Gemini API", "Groq", "Prompt Engineering", "Streamlit", "Python"],
     icon: "pen",
+    card: {
+      kind: "system",
+      overview:
+        "A content tool built on hosted LLMs: it turns a short product brief into marketing copy, cleans it up with rules, and can generate product images.",
+      details: [
+        { label: "Models used", value: "Gemini API, Groq-hosted LLMs" },
+        { label: "Approach", value: "Prompt engineering + rule-based post-processing" },
+        { label: "Input", value: "Short product or campaign brief" },
+        { label: "Output", value: "Marketing copy and AI-generated product images" },
+        { label: "Interface", value: "Streamlit studio" },
+      ],
+      metrics: [
+        { label: "Manual writing time saved", value: "~40%", score: 0.4 },
+        { label: "How the 40% was measured", value: "e.g. timed 20 briefs before / after", todo: true },
+      ],
+      intendedUse: [{ text: "Drafting marketing copy quickly, for a person to review and edit" }],
+      limitations: [
+        { text: "Known failure cases, e.g. made-up product claims, off-brand tone", todo: true },
+        { text: "Guardrails in place, e.g. banned-claims filter, human review", todo: true },
+      ],
+    },
   },
   {
     title: "Driver Drowsiness Detection",
@@ -141,6 +216,33 @@ export const projects: Project[] = [
     metric: { value: "~92%", label: "detection accuracy" },
     tech: ["VGG16", "CNN", "Transfer Learning", "Python"],
     icon: "eye",
+    card: {
+      kind: "model",
+      overview:
+        "A CNN classifier that watches a driver's eyes through a camera and raises an alert when it detects signs of drowsiness.",
+      details: [
+        { label: "Architecture", value: "VGG16, fine-tuned with transfer learning" },
+        { label: "Task", value: "Real-time drowsiness classification" },
+        { label: "Input", value: "Live camera feed of the driver" },
+        { label: "Output", value: "Drowsy / alert state, with an alarm" },
+        { label: "Classes", value: "e.g. eyes open / eyes closed", todo: true },
+        { label: "Framework", value: "e.g. TensorFlow / Keras", todo: true },
+      ],
+      data: [
+        { label: "Dataset", value: "e.g. MRL Eye Dataset", todo: true },
+        { label: "Dataset size", value: "e.g. 8,000 eye images", todo: true },
+      ],
+      metrics: [
+        { label: "Accuracy", value: "~92%", score: 0.92 },
+        { label: "False alerts after optimisation", value: "−25%" },
+        { label: "Training time with transfer learning", value: "−40%" },
+        { label: "Precision / recall", value: "—", todo: true },
+      ],
+      intendedUse: [{ text: "Warning a driver in real time when they show signs of fatigue" }],
+      limitations: [
+        { text: "Conditions where it struggles, e.g. low light, sunglasses, head turned away", todo: true },
+      ],
+    },
   },
   {
     title: "Obstacle-Avoidance Surveillance Vehicle",

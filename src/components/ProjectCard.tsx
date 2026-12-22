@@ -1,7 +1,8 @@
-import { useRef, type MouseEvent } from "react";
+import { useCallback, useRef, useState, type MouseEvent } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "motion/react";
-import { Car, Eye, PenTool, ScanEye, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Car, Eye, FileText, PenTool, ScanEye, type LucideIcon } from "lucide-react";
 import type { Project } from "../data/portfolio";
+import ModelCardDialog from "./ModelCardDialog";
 
 const icons: Record<Project["icon"], LucideIcon> = { scan: ScanEye, pen: PenTool, eye: Eye, car: Car };
 
@@ -16,6 +17,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const my = useTransform(py, (v) => `${v * 100}%`);
   const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.16), transparent 60%)`;
   const Icon = icons[project.icon];
+  const [cardOpen, setCardOpen] = useState(false);
+  const closeCard = useCallback(() => setCardOpen(false), []);
 
   const onMove = (e: MouseEvent) => {
     const r = ref.current!.getBoundingClientRect();
@@ -93,8 +96,21 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               </span>
             ))}
           </div>
+
+          {project.card && (
+            <button
+              type="button"
+              onClick={() => setCardOpen(true)}
+              className="group/btn mt-6 inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]"
+            >
+              <FileText className="h-4 w-4" />
+              View {project.card.kind === "model" ? "model" : "system"} card
+              <ArrowUpRight className="h-3.5 w-3.5 transition group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+            </button>
+          )}
         </div>
       </motion.article>
+      <ModelCardDialog project={project} open={cardOpen} onClose={closeCard} />
     </motion.div>
   );
 }
