@@ -205,7 +205,7 @@ export const projects: Project[] = [
     tagline: "AI marketing studio: name the product, get the ad",
     problem: "Writing marketing copy by hand for every product and campaign takes a lot of time.",
     built:
-      "A Next.js web app that turns a product name and audience into social posts, product descriptions, emails or ad slogans in three tones, using an open-weight LLM on Groq, plus a matching concept image from FLUX.1.",
+      "A Next.js web app that turns a product name and audience into social posts, product descriptions, emails or ad slogans in three tones, using an open-weight LLM on Groq, plus FLUX.1 images, including a ready-to-post social image with the headline and features laid out.",
     impact: "Cut manual content-creation time by about 40%, and it's live for anyone to try.",
     metric: { value: "~40%", label: "less manual writing time" },
     tech: ["Next.js", "TypeScript", "Groq", "FLUX.1", "Prompt Engineering"],
@@ -223,8 +223,8 @@ export const projects: Project[] = [
         { label: "Image model", value: "FLUX.1 schnell on Cloudflare Workers AI" },
         { label: "Approach", value: "Prompt templates per content type and tone; key features treated as facts; markdown clean-up" },
         { label: "Input", value: "Product name, target audience, content type, tone, optional key features" },
-        { label: "Output", value: "Social post, product description, promotional email or ad slogans, plus an optional downloadable image" },
-        { label: "Safeguards", value: "API keys stay on the server; per-visitor rate limit; image failures never affect the copy" },
+        { label: "Output", value: "Social post, product description, promotional email or ad slogans, plus an optional image; social posts get a ready-to-post 1080 × 1350 image with an editable headline" },
+        { label: "Safeguards", value: "API keys stay on the server; per-visitor rate limit; image failures never affect the copy; your own product photo never leaves your device" },
       ],
       metrics: [
         { label: "Manual writing time saved", value: "~40%", score: 0.4 },
@@ -233,7 +233,7 @@ export const projects: Project[] = [
       intendedUse: [{ text: "Drafting marketing copy quickly, for a person to review and edit before publishing" }],
       limitations: [
         { text: "Can make up product features that weren't in the brief, so copy must be checked against the real product" },
-        { text: "Images are AI-generated concepts, not photos of the actual product" },
+        { text: "AI images are concepts, not photos of the actual product, so real products should use their own photo in social posts" },
         { text: "Runs on free API allowances: each visitor gets 5 drafts and 5 images every 10 minutes" },
         { text: "Briefs are sent to Groq and Cloudflare, so confidential information shouldn't be entered" },
       ],
