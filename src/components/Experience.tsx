@@ -1,8 +1,9 @@
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { experience } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
+import JobBackdrop from "./JobBackdrop";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -17,28 +18,48 @@ function monthIndex(s: string) {
   return m < 0 || !year ? NaN : Number(year) * 12 + m;
 }
 
-/** "May 2025 – Jun 2025" → "2 months". Both end months count. */
+/** "May 2025 – Jun 2025" → "2 mo". Both end months count. */
 function duration(period: string) {
   const [start, end] = period.split(/\s*[–-]\s*/);
   const months = monthIndex(end) - monthIndex(start) + 1;
   if (!Number.isFinite(months) || months < 1) return null;
-  if (months < 12) return `${months} ${months === 1 ? "month" : "months"}`;
+  if (months < 12) return `${months} mo`;
   const y = Math.floor(months / 12);
   const m = months % 12;
-  return m ? `${y} yr ${m} mo` : `${y} ${y === 1 ? "year" : "years"}`;
+  return m ? `${y} yr ${m} mo` : `${y} yr`;
 }
 
-// On wider screens the dates sit in their own column, with the timeline line between them and the role.
-const DATE_COL = "md:grid-cols-[11rem_minmax(0,1fr)]";
-const RAIL_X = "left-[7px] md:left-[calc(11rem+28px)]"; // centre of the line
-const NODE_X = "left-0 md:left-[calc(11rem+21px)]"; //     a 15px dot centred on it
+const ACCENT = { vision: "52,211,153", data: "167,243,208", ml: "110,231,183" } as const;
 
-/** A calm, editorial timeline: newest role first, a line that fills in as you scroll. */
+/** Newest role first; each card shows a faint animated picture of that kind of work. */
 export default function Experience() {
-  const reduced = useReducedMotion();
-  const listRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // The card nearest the middle of the screen is the one being read, and lights up.
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 55%", "end 55%"] });
+  const centers = useRef(experience.map((_, i) => (i + 0.5) / experience.length));
+  useEffect(() => {
+    const list = listRef.current!;
+    const measure = () => {
+      const H = list.offsetHeight || 1;
+      centers.current = [...list.children].map((c) => {
+        const el = c as HTMLElement;
+        return (el.offsetTop + el.offsetHeight / 2) / H;
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, []);
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    let best = 0;
+    centers.current.forEach((c, i) => {
+      if (Math.abs(p - c) < Math.abs(p - centers.current[best])) best = i;
+    });
+    setActive(best);
+  });
 
   return (
     <section id="experience" className="relative mx-auto max-w-6xl px-6 py-28">
@@ -47,52 +68,67 @@ export default function Experience() {
         subtitle="Newest first: computer vision at Altaric, data science at Shadowfox and machine learning at CodSoft."
       />
 
-      <ol ref={listRef} className="relative">
-        {/* the timeline line, and the part of it you've scrolled past */}
-        <div aria-hidden className={`absolute bottom-3 top-3 w-px bg-white/10 ${RAIL_X}`} />
-        <motion.div
-          aria-hidden
-          style={{ scaleY: reduced ? 1 : fill }}
-          className={`absolute bottom-3 top-3 w-px origin-top bg-gradient-to-b from-cyan-neon via-blue-neon to-violet-neon ${RAIL_X}`}
-        />
-
-        {experience.map((job) => {
+      <div ref={listRef} className="space-y-8">
+        {experience.map((job, i) => {
+          const isActive = i === active;
+          const acc = ACCENT[job.visual];
           const dur = duration(job.period);
           return (
-            <li key={job.company} className="group relative pb-16 pl-10 last:pb-0 md:pl-0">
-              <span
-                aria-hidden
-                className={`absolute top-3 h-[15px] w-[15px] rounded-full border-2 transition-transform duration-300 group-hover:scale-125 ${NODE_X} ${
-                  job.current
-                    ? "border-cyan-neon bg-cyan-neon shadow-[0_0_0_5px_rgba(52,211,153,0.12)]"
-                    : "border-slate-500 bg-void"
-                }`}
-              />
+            <Reveal key={job.company}>
+              <article
+                className="glass group relative overflow-hidden rounded-2xl transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1"
+                style={{
+                  borderColor: isActive ? `rgba(${acc},0.55)` : undefined,
+                  boxShadow: isActive ? `0 0 46px -10px rgba(${acc},0.5)` : undefined,
+                }}
+              >
+                <JobBackdrop
+                  kind={job.visual}
+                  className={`absolute inset-0 h-full w-full transition-opacity duration-700 group-hover:opacity-90 ${
+                    isActive ? "opacity-75" : "opacity-45"
+                  }`}
+                />
+                {/* keeps the text side dark enough to read */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0c0d]/95 via-[#0b0c0d]/85 to-[#0b0c0d]/45 md:via-[#0b0c0d]/75 md:to-[#0b0c0d]/0"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                  style={{ background: `linear-gradient(90deg, transparent, rgba(${acc},0.8), transparent)` }}
+                />
 
-              <Reveal className={`grid gap-x-14 ${DATE_COL}`}>
-                <div className="mb-2 md:mb-0 md:pt-3 md:text-right">
-                  <p className="font-mono text-xs text-slate-400">{job.period}</p>
-                  {dur && <p className="mt-0.5 font-mono text-[11px] text-slate-600">{dur}</p>}
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h3 className="font-display text-3xl font-normal leading-tight text-white md:text-4xl">
-                      {job.company}
-                    </h3>
-                    {job.current && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-xs text-emerald-300">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <div className="relative p-7 md:p-9">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                    <span className="text-slate-300">{job.period}</span>
+                    {dur && <span className="text-slate-500">· {dur}</span>}
+                    {job.current ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-emerald-300">
+                        <span className="relative flex h-1.5 w-1.5">
+                          <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        </span>
                         Now
+                      </span>
+                    ) : (
+                      <span className="rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-slate-500">
+                        Completed
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-base text-slate-300">{job.role}</p>
 
-                  <ul className="mt-5 max-w-2xl space-y-2.5">
+                  <h3 className="mt-3 text-xl font-semibold text-white md:text-2xl">
+                    {job.role}{" "}
+                    <span style={{ color: `rgb(${acc})` }} className="transition-[filter] group-hover:brightness-125">
+                      @ {job.company}
+                    </span>
+                  </h3>
+
+                  <ul className="mt-4 space-y-3 md:max-w-[62%]">
                     {job.points.map((p) => (
-                      <li key={p} className="flex gap-3 text-sm leading-relaxed text-slate-400">
-                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-500" />
+                      <li key={p} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45" style={{ background: `rgb(${acc})` }} />
                         {p}
                       </li>
                     ))}
@@ -101,18 +137,21 @@ export default function Experience() {
                   {job.tech && (
                     <div className="mt-5 flex flex-wrap gap-2">
                       {job.tech.map((t) => (
-                        <span key={t} className="rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] text-slate-400">
+                        <span
+                          key={t}
+                          className="rounded-full border border-white/10 bg-void/60 px-3 py-1 font-mono text-[11px] text-slate-300"
+                        >
                           {t}
                         </span>
                       ))}
                     </div>
                   )}
                 </div>
-              </Reveal>
-            </li>
+              </article>
+            </Reveal>
           );
         })}
-      </ol>
+      </div>
     </section>
   );
 }
