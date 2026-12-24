@@ -93,9 +93,9 @@ export default function Hero() {
         <div className="lg:ml-auto lg:w-[46%]">
           <motion.h1
             variants={item}
-            className="text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl xl:text-7xl"
+            className="font-display text-6xl font-normal leading-[1] tracking-[-0.01em] text-white sm:text-7xl xl:text-8xl"
           >
-            Hi, I&apos;m <span className="text-gradient">{firstName}.</span>
+            Hi, I&apos;m <span className="text-gradient pr-2 italic">{firstName}.</span>
           </motion.h1>
 
           <motion.div variants={item} className="mt-6 flex items-center gap-3">

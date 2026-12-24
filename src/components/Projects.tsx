@@ -29,11 +29,11 @@ export default function Projects() {
           .map((p) => (
             <Reveal key={p.title}>
               <article id={`${slugOf(p.title)}-card`} className="scroll-mt-40">
-                <h2 className="text-3xl font-bold text-white md:text-4xl">
+                <h2 className="font-display text-4xl font-normal text-white md:text-5xl">
                   {p.title}: {p.card!.kind === "model" ? "model" : "system"} card
                 </h2>
                 <div className="mt-4 h-px w-28 bg-gradient-to-r from-cyan-neon via-violet-neon to-transparent" />
-                <div className="glass hud mt-8 rounded-3xl p-6 md:p-10">
+                <div className="glass mt-8 rounded-3xl p-6 md:p-10">
                   <ModelCard project={p} />
                 </div>
               </article>

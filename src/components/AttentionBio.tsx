@@ -166,10 +166,6 @@ export default function AttentionBio({ paragraphs, links }: { paragraphs: Seg[][
         ))}
       </div>
 
-      <p className="relative mt-4 font-mono text-[11px] text-slate-600">
-        <span className="text-cyan-neon">↳</span> self-attention over my bio · hover or tap a highlighted phrase to see what it
-        attends to
-      </p>
     </div>
   );
 }

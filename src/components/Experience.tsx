@@ -144,7 +144,7 @@ export default function Experience() {
         {/* chart: sticky beside the cards on desktop, on top on phones */}
         <div className="mb-10 lg:mb-0">
           <Reveal className="lg:sticky lg:top-28">
-            <div ref={chartRef} className="glass hud rounded-2xl p-5 sm:p-6">
+            <div ref={chartRef} className="glass rounded-2xl p-5 sm:p-6">
               <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
                 <span>
                   <span className="text-cyan-neon">&gt;</span> career.fit(epochs={n})
@@ -180,7 +180,6 @@ export default function Experience() {
                     <span className="text-slate-300">converged ✓</span>
                   )}
                 </p>
-                <p className="mt-2 text-[11px] text-slate-600">// loss = what I didn&apos;t know yet</p>
               </div>
             </div>
           </Reveal>

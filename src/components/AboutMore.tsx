@@ -20,7 +20,7 @@ const principleIcons: Record<(typeof principles)[number]["icon"], LucideIcon> = 
 function SubHeading({ children, subtitle }: { children: ReactNode; subtitle?: string }) {
   return (
     <Reveal className="mb-10">
-      <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">{children}</h2>
+      <h2 className="font-display text-4xl font-normal text-white md:text-5xl">{children}</h2>
       <div className="mt-4 h-px w-28 bg-gradient-to-r from-cyan-neon via-violet-neon to-transparent" />
       {subtitle && <p className="mt-4 max-w-2xl text-slate-400">{subtitle}</p>}
     </Reveal>
@@ -85,7 +85,7 @@ function Pillars() {
           const Icon = pillarIcons[p.icon];
           return (
             <Reveal key={p.title} delay={i * 0.1}>
-              <div className="glass hud group flex h-full flex-col rounded-3xl p-7 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/30">
+              <div className="glass group flex h-full flex-col rounded-3xl p-7 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/30">
                 <div className="w-fit rounded-2xl border border-cyan-neon/20 bg-cyan-neon/5 p-3 text-cyan-neon">
                   <Icon className="h-6 w-6" />
                 </div>

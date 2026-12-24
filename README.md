@@ -21,13 +21,13 @@ previous and next page at the bottom.
 | Skills | An interactive neural web that bursts open into skill groups and skills as it scrolls into view (click the core to collapse or reopen); phones also get a plain skill list |
 | Experience | Career drawn as a training-loss curve; each internship is a checkpoint. Cards are listed newest first, the checkpoint of the card you're reading lights up, and each card has an animated background showing that kind of work |
 | Projects | GenCopy first as a full-width featured card with a preview of the app and a "Try it live" button, then RoadGuard AI with a looping demo clip of a real run of the app; each card follows Problem → Built → Impact and links down to its full model or system card (model details, data, evaluation, limitations), shown in depth further down the page |
-| Certifications | Courses and certificates that spiral out from the centre over a slowly turning spiral |
+| Certifications | Courses and certificates that fade up in turn over a faint, slowly turning spiral |
 | Contact | Email (with a copy button), LinkedIn and GitHub |
 
 ## Tech stack
 
 - **Framework:** React 19 + TypeScript, built with Vite
-- **Styling:** Tailwind CSS v4
+- **Styling:** Tailwind CSS v4; Instrument Serif for the big headings, Space Grotesk and JetBrains Mono for text and labels
 - **Routing:** React Router (one page per section)
 - **Animation:** Motion (scroll reveals, parallax, hover effects)
 - **Icons:** Lucide
@@ -39,7 +39,7 @@ previous and next page at the bottom.
 - Scroll-triggered reveals, count-up stats and a timeline that fills as you scroll
 - Skill web drawn on a canvas, with data pulses, hover highlighting and a phone layout
 - Full model and system cards on the Projects page, with score bars for evaluation metrics
-- Project cards with 3D tilt and a cursor spotlight, and magnetic buttons
+- Cards with thin gradient borders, a gentle 3D tilt and cursor spotlight on projects, magnetic buttons and a soft fade between pages
 - Responsive layout with a mobile menu
 - Honours `prefers-reduced-motion`: heavy animations are turned off
 

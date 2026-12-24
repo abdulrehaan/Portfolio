@@ -16,7 +16,7 @@ export default function Skills() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="glass hud overflow-hidden rounded-2xl"
+        className="glass overflow-hidden rounded-2xl"
       >
         <SkillWeb className="h-[580px] w-full md:h-[560px]" />
       </motion.div>

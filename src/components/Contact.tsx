@@ -7,7 +7,7 @@ import MagneticButton from "./MagneticButton";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
 const cardClass =
-  "glass hud group relative flex flex-col items-center gap-3 rounded-2xl p-6 transition duration-500 hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(34,211,238,0.1)]";
+  "glass group relative flex flex-col items-center gap-3 rounded-2xl p-6 transition duration-500 hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(34,211,238,0.1)]";
 const iconClass =
   "rounded-full border border-cyan-neon/30 p-3 text-cyan-neon transition duration-500 group-hover:scale-110 group-hover:border-violet-neon group-hover:text-violet-neon";
 
@@ -72,8 +72,8 @@ export default function Contact() {
   return (
     <section id="contact" className="relative mx-auto max-w-4xl px-6 py-32 text-center">
       <Reveal>
-        <Heading className="text-5xl font-bold tracking-tight text-white md:text-6xl">
-          Let&apos;s build something <span className="text-gradient">intelligent</span>
+        <Heading className="font-display text-6xl font-normal tracking-[-0.01em] text-white md:text-7xl">
+          Let&apos;s build something <span className="text-gradient pr-2 italic">intelligent</span>
         </Heading>
         <p className="mx-auto mt-6 max-w-xl text-lg text-slate-400">
           I&apos;m looking for AI / ML engineering roles and interesting projects. My inbox is always open, whether

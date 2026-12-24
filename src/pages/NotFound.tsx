@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-6 pt-24 text-center">
       <p className="text-gradient font-mono text-6xl font-bold">404</p>
-      <h1 className="mt-4 text-3xl font-bold text-white">This page doesn't exist</h1>
+      <h1 className="mt-4 font-display text-5xl font-normal text-white">This page doesn't exist</h1>
       <p className="mt-3 text-slate-400">The link may be old or mistyped.</p>
       <Link
         to="/"

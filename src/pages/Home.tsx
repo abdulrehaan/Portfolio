@@ -46,9 +46,9 @@ function Tile({
 }) {
   return (
     <Reveal delay={delay} className={className}>
-      <div className="glass hud flex h-full flex-col rounded-3xl p-6 md:p-8">
+      <div className="glass flex h-full flex-col rounded-3xl p-6 md:p-8">
         <div className="mb-6 flex items-baseline justify-between gap-4">
-          <h3 className="text-2xl font-bold text-white">{title}</h3>
+          <h3 className="font-display text-3xl font-normal text-white">{title}</h3>
           <More to={to}>{more}</More>
         </div>
         <div className="flex flex-1 flex-col">{children}</div>
@@ -67,7 +67,7 @@ export default function Home() {
 
       <section id="overview" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
         <Reveal className="mb-12">
-          <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">At a glance</h2>
+          <h2 className="font-display text-5xl font-normal tracking-[-0.01em] text-white md:text-6xl">At a glance</h2>
           <div className="mt-4 h-px w-40 bg-gradient-to-r from-cyan-neon via-violet-neon to-transparent" />
           <p className="mt-5 max-w-2xl text-slate-400">
             A quick look at everything. Each part has its own page with the full story.
@@ -216,9 +216,9 @@ export default function Home() {
 
           {/* Contact */}
           <Reveal className="lg:col-span-6">
-            <div className="glass hud flex flex-col items-start justify-between gap-6 rounded-3xl p-6 md:flex-row md:items-center md:p-8">
+            <div className="glass flex flex-col items-start justify-between gap-6 rounded-3xl p-6 md:flex-row md:items-center md:p-8">
               <div>
-                <h3 className="text-2xl font-bold text-white">Let's build something intelligent</h3>
+                <h3 className="font-display text-3xl font-normal text-white md:text-4xl">Let's build something intelligent</h3>
                 <p className="mt-2 text-slate-400">Reach me by email, LinkedIn or GitHub.</p>
               </div>
               <div className="flex flex-wrap items-center gap-4">

@@ -32,12 +32,12 @@ export default function ProjectCard({ project, index, wide = false }: { project:
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   // Full-width cards tilt less, so they don't swing too far at the edges
-  const tilt = wide ? 4 : 10;
+  const tilt = wide ? 2 : 5;
   const rotateX = useSpring(useTransform(py, [0, 1], [tilt, -tilt]), { stiffness: 180, damping: 18 });
   const rotateY = useSpring(useTransform(px, [0, 1], [-tilt, tilt]), { stiffness: 180, damping: 18 });
   const mx = useTransform(px, (v) => `${v * 100}%`);
   const my = useTransform(py, (v) => `${v * 100}%`);
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.16), transparent 60%)`;
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.08), transparent 60%)`;
   const Icon = icons[project.icon];
   const reduceMotion = useReducedMotion();
   const showVideo = Boolean(project.video);

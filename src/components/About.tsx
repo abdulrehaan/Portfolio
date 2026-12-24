@@ -57,7 +57,7 @@ export default function About() {
         <Reveal className="lg:col-span-3" x={-40} y={0}>
           <AttentionBio paragraphs={BIO} links={LINKS} />
 
-          <div className="glass hud mt-8 flex items-start gap-4 rounded-2xl p-6">
+          <div className="glass mt-8 flex items-start gap-4 rounded-2xl p-6">
             <div className="rounded-xl bg-cyan-neon/10 p-3 text-cyan-neon">
               <GraduationCap className="h-6 w-6" />
             </div>
