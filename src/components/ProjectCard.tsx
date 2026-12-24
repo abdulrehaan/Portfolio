@@ -204,13 +204,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
           )}
           {showVideo && project.video && (
             <figure className="mt-8 lg:mt-0">
-              <a
-                href={liveHref ?? project.video.src}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${project.title}${liveHref ? " live" : ""}`}
-                className="block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.45)] transition duration-500 hover:border-cyan-neon/50"
-              >
+              <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.45)]">
                 {reduceMotion ? (
                   <img
                     src={project.video.poster}
@@ -235,7 +229,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
                     className="h-auto w-full transition duration-700 group-hover:scale-[1.03]"
                   />
                 )}
-              </a>
+              </div>
               {project.video.caption && (
                 <figcaption className="mt-2 text-center font-mono text-[11px] text-slate-500">{project.video.caption}</figcaption>
               )}
