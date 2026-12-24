@@ -241,7 +241,7 @@ export const projects: Project[] = [
     tagline: "Pothole & road-damage detection with computer vision",
     problem: "Potholes and road cracks are usually spotted and reported by hand, which is slow and inconsistent.",
     built:
-      "A YOLO11n detector trained on 27k road images from 7 countries, with image, video and live inference, risk scoring, hazard tracking and a dashboard that exports PDF/CSV reports.",
+      "An AI model that checks road photos, videos and live camera feeds, rates how risky each hazard is, keeps track of it, and turns the results into PDF or CSV reports from a dashboard.",
     impact:
       "Automatically spots potholes and three kinds of road crack in photos and video, and runs live on an ordinary laptop with no special hardware.",
     note: "Client project · code confidential",
@@ -253,7 +253,7 @@ export const projects: Project[] = [
       height: 800,
       caption: "A real run of the app · sample photos: Wikimedia Commons (CC0)",
     },
-    metric: { value: "0.611", label: "test mAP50 · 7 countries" },
+    metric: { value: "27k", label: "road photos from 7 countries" },
     tech: ["YOLO11 · Ultralytics", "PyTorch", "OpenCV", "Streamlit", "SQLite"],
     icon: "scan",
     card: {
