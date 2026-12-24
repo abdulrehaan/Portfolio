@@ -1,6 +1,8 @@
-import { projects } from "../data/portfolio";
+import { projects, slugOf } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
 import ProjectCard from "./ProjectCard";
+import ModelCard from "./ModelCard";
+import Reveal from "./Reveal";
 
 export default function Projects() {
   // The featured project is full width; so is a card that would otherwise sit alone in the last row.
@@ -12,12 +14,31 @@ export default function Projects() {
     <section id="projects" className="relative mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
         title="Things I've built"
-        subtitle="Led by GenCopy, an AI marketing studio you can try right now, followed by computer vision for safer roads. Hover a card to look closer."
+        subtitle="Led by GenCopy, an AI marketing studio you can try right now, followed by computer vision for safer roads. Each project has a full model or system card further down the page."
       />
       <div className="grid gap-8 md:grid-cols-2">
         {projects.map((p, i) => (
           <ProjectCard key={p.title} project={p} index={i} wide={isWide(p)} />
         ))}
+      </div>
+
+      {/* In depth: the full model / system card for each project */}
+      <div className="mt-28 space-y-16">
+        {projects
+          .filter((p) => p.card)
+          .map((p) => (
+            <Reveal key={p.title}>
+              <article id={`${slugOf(p.title)}-card`} className="scroll-mt-28">
+                <h2 className="text-3xl font-bold text-white md:text-4xl">
+                  {p.title}: {p.card!.kind === "model" ? "model" : "system"} card
+                </h2>
+                <div className="mt-4 h-px w-28 bg-gradient-to-r from-cyan-neon via-violet-neon to-transparent" />
+                <div className="glass hud mt-8 rounded-3xl p-6 md:p-10">
+                  <ModelCard project={p} />
+                </div>
+              </article>
+            </Reveal>
+          ))}
       </div>
     </section>
   );

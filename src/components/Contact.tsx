@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Check, Copy, Download, Mail } from "lucide-react";
 import { profile } from "../data/portfolio";
 import Reveal from "./Reveal";
+import { PageHeadingContext } from "./SectionHeading";
 import MagneticButton from "./MagneticButton";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
@@ -65,12 +66,15 @@ export default function Contact() {
     { label: "GitHub", value: "github.com/abdulrehaan", href: profile.github, icon: <GithubIcon /> },
   ];
 
+  // On the Contact page this is the page's main heading
+  const Heading = useContext(PageHeadingContext) ? "h1" : "h2";
+
   return (
     <section id="contact" className="relative mx-auto max-w-4xl px-6 py-32 text-center">
       <Reveal>
-        <h2 className="text-5xl font-bold tracking-tight text-white md:text-6xl">
+        <Heading className="text-5xl font-bold tracking-tight text-white md:text-6xl">
           Let&apos;s build something <span className="text-gradient">intelligent</span>
-        </h2>
+        </Heading>
         <p className="mx-auto mt-6 max-w-xl text-lg text-slate-400">
           I&apos;m looking for AI / ML engineering roles and interesting projects. My inbox is always open, whether
           it&apos;s an opportunity, a collaboration or just to say hi.

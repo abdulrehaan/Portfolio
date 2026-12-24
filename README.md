@@ -9,13 +9,18 @@ The site has a futuristic, neural-network theme and is built with React and Type
 
 ## What's on the site
 
-| Section | Content |
+The home page opens with the hero and an "At a glance" overview: short tiles for About, Experience, Projects,
+Skills and Certifications, each linking to its own page, plus a contact strip. Every section below has its own
+page (`/about`, `/skills`, `/experience`, `/projects`, `/certifications`, `/contact`) with links to the
+previous and next page at the bottom.
+
+| Page | Content |
 | --- | --- |
-| Hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub |
+| Home: hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub |
 | About | A bio that lights up word by word like an attention model, education, and stat cards with animated mini-charts |
 | Skills | An interactive neural web that bursts open into skill groups and skills as it scrolls into view (click the core to collapse or reopen); phones also get a plain skill list |
 | Experience | Career drawn as a training-loss curve; each internship is a checkpoint. Cards are listed newest first, the checkpoint of the card you're reading lights up, and each card has an animated background showing that kind of work |
-| Projects | GenCopy first as a full-width featured card with a preview of the app and a "Try it live" button, then RoadGuard AI with a looping demo clip of a real run of the app; each card follows Problem → Built → Impact and opens a model or system card (model details, data, evaluation, limitations) |
+| Projects | GenCopy first as a full-width featured card with a preview of the app and a "Try it live" button, then RoadGuard AI with a looping demo clip of a real run of the app; each card follows Problem → Built → Impact and links down to its full model or system card (model details, data, evaluation, limitations), shown in depth further down the page |
 | Certifications | Courses and certificates that spiral out from the centre over a slowly turning spiral |
 | Contact | Email (with a copy button), LinkedIn and GitHub |
 
@@ -23,6 +28,7 @@ The site has a futuristic, neural-network theme and is built with React and Type
 
 - **Framework:** React 19 + TypeScript, built with Vite
 - **Styling:** Tailwind CSS v4
+- **Routing:** React Router (one page per section)
 - **Animation:** Motion (scroll reveals, parallax, hover effects)
 - **Icons:** Lucide
 
@@ -32,7 +38,7 @@ The site has a futuristic, neural-network theme and is built with React and Type
 - Scroll-progress bar and hero parallax
 - Scroll-triggered reveals, count-up stats and a timeline that fills as you scroll
 - Skill web drawn on a canvas, with data pulses, hover highlighting and a phone layout
-- Model cards that open in a dialog, with score bars for evaluation metrics
+- Full model and system cards on the Projects page, with score bars for evaluation metrics
 - Project cards with 3D tilt and a cursor spotlight, magnetic buttons, glitch nav links and a custom neon cursor
 - Responsive layout with a mobile menu
 - Honours `prefers-reduced-motion`: heavy animations are turned off
@@ -55,10 +61,12 @@ public/
   favicon.svg
   resume.pdf            # the resume linked from the site
   og-image.jpg          # the preview image shown when the link is shared
+  media/                # project preview image, RoadGuard demo clip and its still
 src/
   data/portfolio.ts     # all site content: profile, skills, experience, projects, links
   components/           # one component per section, plus shared UI (Reveal, MagneticButton, ...)
-  App.tsx               # page layout
+  pages/                # the home page, the shared page wrapper and the 404 page
+  App.tsx               # site layout and the page routes
   index.css             # theme colours and global styles
 ```
 
@@ -76,6 +84,6 @@ and is left out of the live site. Fill in the real value and delete `todo: true`
 The site is hosted on Vercel at [abdulrehaan.vercel.app](https://abdulrehaan.vercel.app/). Every push to `main`
 deploys automatically.
 
-`vite.config.ts` sets `base: "./"`, so the built `dist/` folder also works on any other static host
-(GitHub Pages, Netlify) without changes. If the site moves to a new address, update the `og:url`,
+Each page has its own address, so the host must send every path to `index.html`: `vercel.json` does this on
+Vercel. On another static host, add the equivalent rewrite (for example a `_redirects` file on Netlify). If the site moves to a new address, update the `og:url`,
 `og:image`, `twitter:image` and `canonical` links in `index.html`.

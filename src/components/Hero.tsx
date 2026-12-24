@@ -115,7 +115,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-4">
-            <MagneticButton href="#projects">
+            <MagneticButton href="/projects">
               View Projects <ArrowUpRight className="h-4 w-4" />
             </MagneticButton>
             <MagneticButton href={profile.resume} variant="ghost" download>
@@ -146,8 +146,8 @@ export default function Hero() {
       </motion.div>
 
       <motion.a
-        href="#about"
-        aria-label="Scroll to About"
+        href="#overview"
+        aria-label="Scroll to the overview"
         style={{ opacity }}
         animate={{ y: [0, 10, 0] }}
         transition={{ repeat: Infinity, duration: 2 }}

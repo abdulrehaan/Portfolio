@@ -1,5 +1,6 @@
 import { useRef, type ReactNode, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
+import { useNavigate } from "react-router";
 
 type Props = {
   children: ReactNode;
@@ -12,6 +13,9 @@ type Props = {
 /** A link-button that is pulled toward the cursor while hovered. */
 export default function MagneticButton({ children, href, variant = "primary", download, external }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
+  const navigate = useNavigate();
+  // A link to another page of the site ("/projects") changes page without reloading
+  const internal = href.startsWith("/") && !download && !external;
   const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
   const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
 
@@ -37,6 +41,15 @@ export default function MagneticButton({ children, href, variant = "primary", do
       download={download}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
+      onClick={
+        internal
+          ? (e: MouseEvent) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              navigate(href);
+            }
+          : undefined
+      }
       onMouseMove={onMove}
       onMouseLeave={reset}
       style={{ x, y }}

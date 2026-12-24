@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState, type MouseEvent } from "react";
+import { useRef, type MouseEvent } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import {
+  ArrowDown,
   ArrowUpRight,
   BookOpen,
   Car,
@@ -14,8 +15,7 @@ import {
   ScanEye,
   type LucideIcon,
 } from "lucide-react";
-import type { Project, ProjectLink } from "../data/portfolio";
-import ModelCardDialog from "./ModelCardDialog";
+import { slugOf, type Project, type ProjectLink } from "../data/portfolio";
 
 const icons: Record<Project["icon"], LucideIcon> = { scan: ScanEye, pen: PenTool, eye: Eye, car: Car };
 
@@ -39,7 +39,6 @@ export default function ProjectCard({ project, index, wide = false }: { project:
   const my = useTransform(py, (v) => `${v * 100}%`);
   const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.16), transparent 60%)`;
   const Icon = icons[project.icon];
-  const [cardOpen, setCardOpen] = useState(false);
   const reduceMotion = useReducedMotion();
   const showVideo = Boolean(project.video);
   const showImage = !showVideo && Boolean(project.featured && project.image);
@@ -47,7 +46,6 @@ export default function ProjectCard({ project, index, wide = false }: { project:
   // A full-width card with no image or video lays Problem, Built and Impact out side by side
   const spread = wide && !showMedia;
   const liveHref = project.links?.find((l) => l.kind === "live")?.href;
-  const closeCard = useCallback(() => setCardOpen(false), []);
 
   const onMove = (e: MouseEvent) => {
     const r = ref.current!.getBoundingClientRect();
@@ -142,15 +140,14 @@ export default function ProjectCard({ project, index, wide = false }: { project:
           {(project.card || project.links?.length || project.note) && (
             <div className="mt-6 flex flex-wrap items-center gap-3">
               {project.card && (
-                <button
-                  type="button"
-                  onClick={() => setCardOpen(true)}
+                <a
+                  href={`#${slugOf(project.title)}-card`}
                   className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]"
                 >
                   <FileText className="h-4 w-4" />
-                  View {project.card.kind === "model" ? "model" : "system"} card
-                  <ArrowUpRight className="h-3.5 w-3.5 transition group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-                </button>
+                  Read the {project.card.kind === "model" ? "model" : "system"} card
+                  <ArrowDown className="h-3.5 w-3.5 transition group-hover/btn:translate-y-0.5" />
+                </a>
               )}
               {project.links?.map((l) => {
                 const { label, Icon: LinkIcon } = linkKinds[l.kind];
@@ -237,7 +234,6 @@ export default function ProjectCard({ project, index, wide = false }: { project:
           )}
         </div>
       </motion.article>
-      <ModelCardDialog project={project} open={cardOpen} onClose={closeCard} />
     </motion.div>
   );
 }

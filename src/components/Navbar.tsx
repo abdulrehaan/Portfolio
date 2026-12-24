@@ -1,32 +1,25 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
+import { NavLink, useLocation } from "react-router";
 import { navLinks } from "../data/portfolio";
+
+const links = [{ id: "", label: "Home" }, ...navLinks];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    // Highlight the nav link of the section currently in the middle of the screen
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    navLinks.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close the phone menu after moving to another page
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <motion.header
@@ -34,28 +27,35 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.2 }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "border-b border-white/5 bg-void/70 py-3 backdrop-blur-xl" : "py-6"
+        scrolled || open ? "border-b border-white/5 bg-void/70 py-3 backdrop-blur-xl" : "py-6"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-end px-6">
         <ul className="hidden items-center gap-8 md:flex">
-          {navLinks.map((l) => (
+          {links.map((l) => (
             <li key={l.id}>
-              <a
-                href={`#${l.id}`}
+              <NavLink
+                to={`/${l.id}`}
+                end
                 data-text={l.label}
-                className={`glitch relative font-mono text-sm transition-colors ${
-                  active === l.id ? "text-cyan-neon" : "text-slate-400 hover:text-white"
-                }`}
+                className={({ isActive }) =>
+                  `glitch relative font-mono text-sm transition-colors ${
+                    isActive ? "text-cyan-neon" : "text-slate-400 hover:text-white"
+                  }`
+                }
               >
-                {l.label}
-                {active === l.id && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute -bottom-1.5 left-0 h-px w-full bg-gradient-to-r from-cyan-neon to-violet-neon"
-                  />
+                {({ isActive }) => (
+                  <>
+                    {l.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute -bottom-1.5 left-0 h-px w-full bg-gradient-to-r from-cyan-neon to-violet-neon"
+                      />
+                    )}
+                  </>
                 )}
-              </a>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -78,15 +78,17 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden border-t border-white/5 bg-void/95 px-6 backdrop-blur-xl md:hidden"
           >
-            {navLinks.map((l) => (
+            {links.map((l) => (
               <li key={l.id}>
-                <a
-                  href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 font-mono text-slate-300 hover:text-cyan-neon"
+                <NavLink
+                  to={`/${l.id}`}
+                  end
+                  className={({ isActive }) =>
+                    `block py-3 font-mono ${isActive ? "text-cyan-neon" : "text-slate-300 hover:text-cyan-neon"}`
+                  }
                 >
                   {l.label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </motion.ul>

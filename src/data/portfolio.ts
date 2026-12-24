@@ -13,7 +13,7 @@ export const profile = {
   email: "marehaan2@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohammed-abdul-rehaan",
   github: "https://github.com/abdulrehaan",
-  resume: "./resume.pdf",
+  resume: "/resume.pdf",
 };
 
 export const education = {
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     title: "GenCopy",
     featured: true,
     image: {
-      src: "/projects/gencopy.webp",
+      src: "/media/gencopy.webp",
       alt: "GenCopy: name the product, get the ad. Beside it, an example social post for a desk lamp.",
       width: 960,
       height: 504,
@@ -207,8 +207,8 @@ export const projects: Project[] = [
       "Automatically spots potholes and three kinds of road crack in photos and video, and runs live on an ordinary laptop with no special hardware.",
     note: "Client project · code confidential",
     video: {
-      src: "/projects/roadguard-demo.mp4",
-      poster: "/projects/roadguard-demo.webp",
+      src: "/media/roadguard-demo.mp4",
+      poster: "/media/roadguard-demo.webp",
       alt: "RoadGuard AI demo: two road photos are uploaded, the model marks a pothole and alligator cracks with risk levels, then the Hazards and Analytics pages list them.",
       width: 1280,
       height: 800,
@@ -284,11 +284,15 @@ export const certifications = [
   },
 ] as { name: string; issuer: string; link?: string }[];
 
+// Each section has its own page at /<id>; the home page gives an overview of all of them.
 export const navLinks = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "certifications", label: "Certs" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About", title: "About" },
+  { id: "skills", label: "Skills", title: "Skills" },
+  { id: "experience", label: "Experience", title: "Experience" },
+  { id: "projects", label: "Projects", title: "Projects" },
+  { id: "certifications", label: "Certs", title: "Certifications" },
+  { id: "contact", label: "Contact", title: "Contact" },
 ];
+
+/** URL-friendly id for a project, e.g. "RoadGuard AI" -> "roadguard-ai". */
+export const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
