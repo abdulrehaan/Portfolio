@@ -75,9 +75,9 @@ export default function About() {
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1}>
               <div
-                className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.07)]"
+                className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(52,211,153,0.07)]"
               >
-                <p className="text-gradient text-3xl font-bold md:text-4xl">
+                <p className="text-3xl font-bold text-white md:text-4xl">
                   <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} />
                 </p>
                 <p className="mt-2 text-sm text-slate-400">{s.label}</p>

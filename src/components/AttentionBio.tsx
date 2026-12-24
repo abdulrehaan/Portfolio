@@ -7,16 +7,16 @@ export type Seg = string | { id: string; text: string; tone: Tone };
 export type Link = { from: string; to: string; tone: Tone };
 
 const TONE_CLASS: Record<Tone, string> = {
-  cyan: "text-cyan-neon [text-shadow:0_0_14px_rgba(34,211,238,0.2)]",
-  violet: "text-violet-neon [text-shadow:0_0_14px_rgba(168,85,247,0.2)]",
-  blue: "text-blue-neon [text-shadow:0_0_14px_rgba(96,165,250,0.2)]",
+  cyan: "text-cyan-neon [text-shadow:0_0_14px_rgba(52,211,153,0.2)]",
+  violet: "text-violet-neon [text-shadow:0_0_14px_rgba(167,243,208,0.2)]",
+  blue: "text-blue-neon [text-shadow:0_0_14px_rgba(110,231,183,0.2)]",
   white: "text-white",
   soft: "text-slate-200",
 };
 const TONE_RGB: Record<Tone, string> = {
-  cyan: "34,211,238",
-  violet: "168,85,247",
-  blue: "96,165,250",
+  cyan: "52,211,153",
+  violet: "167,243,208",
+  blue: "110,231,183",
   white: "226,232,240",
   soft: "148,163,184",
 };

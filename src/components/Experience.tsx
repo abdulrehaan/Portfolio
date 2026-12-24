@@ -39,7 +39,7 @@ function duration(period: string) {
   return m ? `${y} yr ${m} mo` : `${y} yr`;
 }
 
-const ACCENT = { vision: "34,211,238", data: "168,85,247", ml: "96,165,250" } as const;
+const ACCENT = { vision: "52,211,153", data: "167,243,208", ml: "110,231,183" } as const;
 
 /** True on screens wide enough for the side-by-side layout. */
 function useIsDesktop() {
@@ -209,7 +209,7 @@ export default function Experience() {
                   {/* keeps the text side dark enough to read */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070912]/95 via-[#070912]/85 to-[#070912]/45 md:via-[#070912]/75 md:to-[#070912]/0"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0c0d]/95 via-[#0b0c0d]/85 to-[#0b0c0d]/45 md:via-[#0b0c0d]/75 md:to-[#0b0c0d]/0"
                   />
                   <div
                     aria-hidden

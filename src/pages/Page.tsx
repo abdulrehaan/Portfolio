@@ -43,7 +43,7 @@ export default function Page({ id, children }: { id: string; children: ReactNode
         {next && (
           <Link
             to={`/${next.id}`}
-            className="group inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 font-mono text-sm text-slate-200 transition hover:border-cyan-neon hover:text-cyan-neon hover:shadow-[0_0_20px_rgba(34,211,238,0.13)]"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 font-mono text-sm text-slate-200 transition hover:border-cyan-neon hover:text-cyan-neon hover:shadow-[0_0_20px_rgba(52,211,153,0.13)]"
           >
             Next: {next.title}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

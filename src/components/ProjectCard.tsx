@@ -37,7 +37,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
   const rotateY = useSpring(useTransform(px, [0, 1], [-tilt, tilt]), { stiffness: 180, damping: 18 });
   const mx = useTransform(px, (v) => `${v * 100}%`);
   const my = useTransform(py, (v) => `${v * 100}%`);
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.08), transparent 60%)`;
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(52,211,153,0.08), transparent 60%)`;
   const Icon = icons[project.icon];
   const reduceMotion = useReducedMotion();
   const showVideo = Boolean(project.video);
@@ -71,7 +71,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
         onMouseMove={onMove}
         onMouseLeave={reset}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="glass group relative h-full overflow-hidden rounded-3xl p-8 transition-[border-color,box-shadow] duration-500 hover:border-cyan-neon/40 hover:shadow-[0_20px_60px_-15px_rgba(34,211,238,0.17)]"
+        className="glass group relative h-full overflow-hidden rounded-3xl p-8 transition-[border-color,box-shadow] duration-500 hover:border-cyan-neon/40 hover:shadow-[0_20px_60px_-15px_rgba(52,211,153,0.17)]"
       >
         <motion.div
           aria-hidden
@@ -90,11 +90,11 @@ export default function ProjectCard({ project, index, wide = false }: { project:
         >
           <div>
           <div className="flex items-start justify-between gap-4">
-            <div className="rounded-2xl border border-cyan-neon/20 bg-cyan-neon/5 p-3 text-cyan-neon transition duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(34,211,238,0.25)]">
+            <div className="rounded-2xl border border-cyan-neon/20 bg-cyan-neon/5 p-3 text-cyan-neon transition duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(52,211,153,0.25)]">
               <Icon className="h-7 w-7" />
             </div>
             <div className="text-right">
-              <p className="text-gradient text-2xl font-bold">{project.metric.value}</p>
+              <p className="text-2xl font-bold text-white">{project.metric.value}</p>
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{project.metric.label}</p>
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
               {project.card && (
                 <a
                   href={`#${slugOf(project.title)}-card`}
-                  className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.17)]"
+                  className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(52,211,153,0.17)]"
                 >
                   <FileText className="h-4 w-4" />
                   Read the {project.card.kind === "model" ? "model" : "system"} card
@@ -160,7 +160,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
                     rel="noreferrer"
                     className={
                       primary
-                        ? "inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-neon to-violet-neon px-4 py-2 font-mono text-xs font-semibold text-void shadow-[0_0_20px_rgba(34,211,238,0.17)] transition hover:shadow-[0_0_30px_rgba(168,85,247,0.28)]"
+                        ? "inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-neon to-violet-neon px-4 py-2 font-mono text-xs font-semibold text-void shadow-[0_0_20px_rgba(52,211,153,0.17)] transition hover:shadow-[0_0_30px_rgba(167,243,208,0.28)]"
                         : "inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-xs text-slate-300 transition hover:border-violet-neon hover:text-violet-neon"
                     }
                   >
@@ -186,7 +186,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
               target="_blank"
               rel="noreferrer"
               aria-label={`Open ${project.title}${liveHref ? " live" : ""}`}
-              className="mt-8 block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.23)] transition duration-500 hover:border-cyan-neon/50 lg:mt-0"
+              className="mt-8 block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(52,211,153,0.23)] transition duration-500 hover:border-cyan-neon/50 lg:mt-0"
             >
               <img
                 src={project.image.src}
@@ -200,7 +200,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
           )}
           {showVideo && project.video && (
             <figure className="mt-8 lg:mt-0">
-              <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.23)]">
+              <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(52,211,153,0.23)]">
                 {reduceMotion ? (
                   <img
                     src={project.video.poster}

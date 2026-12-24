@@ -6,11 +6,13 @@
   /* elegant serif for the big headings */
   --font-display: "Instrument Serif", ui-serif, Georgia, serif;
 
-  --color-void: #05060a;
-  --color-panel: #0b0e17;
-  --color-cyan-neon: #22d3ee;
-  --color-violet-neon: #a855f7;
-  --color-blue-neon: #60a5fa;
+  /* Obsidian & Emerald: near-black with an emerald accent and a soft mint, used sparingly
+     (the gradient is kept for your name and the main buttons). */
+  --color-void: #08090a;
+  --color-panel: #0f1112;
+  --color-cyan-neon: #34d399;
+  --color-violet-neon: #a7f3d0;
+  --color-blue-neon: #6ee7b7;
 }
 
 html {
@@ -24,7 +26,7 @@ body {
 }
 
 ::selection {
-  background: rgb(34 211 238 / 0.35);
+  background: rgb(52 211 153 / 0.35);
   color: white;
 }
 
@@ -43,8 +45,8 @@ body {
 /* Fixed background: faint grid with a radial fade */
 .bg-grid {
   background-image:
-    linear-gradient(rgb(34 211 238 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(34 211 238 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(52 211 153 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(52 211 153 / 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
 }
@@ -74,7 +76,7 @@ body {
 
 .glass {
   position: relative;
-  background: linear-gradient(150deg, rgb(15 20 35 / 0.66), rgb(8 10 18 / 0.5));
+  background: linear-gradient(150deg, rgb(18 20 21 / 0.66), rgb(9 10 11 / 0.5));
   border: 1px solid transparent;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -91,7 +93,7 @@ body {
     rgb(255 255 255 / 0.14),
     rgb(255 255 255 / 0.04) 35%,
     rgb(255 255 255 / 0.03) 70%,
-    rgb(34 211 238 / 0.14)
+    rgb(52 211 153 / 0.14)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -107,7 +109,7 @@ body {
     rgb(255 255 255 / 0.22),
     rgb(255 255 255 / 0.05) 35%,
     rgb(255 255 255 / 0.04) 70%,
-    rgb(34 211 238 / 0.3)
+    rgb(52 211 153 / 0.3)
   );
 }
 
@@ -123,7 +125,7 @@ body {
 }
 
 .glow-cyan {
-  box-shadow: 0 0 0 1px rgb(34 211 238 / 0.4), 0 0 24px rgb(34 211 238 / 0.25);
+  box-shadow: 0 0 0 1px rgb(52 211 153 / 0.4), 0 0 24px rgb(52 211 153 / 0.25);
 }
 
 @media (prefers-reduced-motion: reduce) {
