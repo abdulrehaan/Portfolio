@@ -253,7 +253,7 @@ export const projects: Project[] = [
       height: 800,
       caption: "A real run of the app · sample photos: Wikimedia Commons (CC0)",
     },
-    metric: { value: "27k", label: "road photos from 7 countries" },
+    metric: { value: "Confidential", label: "client project · Altaric" },
     tech: ["YOLO11 · Ultralytics", "PyTorch", "OpenCV", "Streamlit", "SQLite"],
     icon: "scan",
     card: {
