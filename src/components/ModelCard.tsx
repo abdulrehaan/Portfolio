@@ -15,7 +15,7 @@ function TodoTag() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-white/5 pt-5">
+    <section className="mb-8 break-inside-avoid border-t border-white/5 pt-5">
       <h4 className="mb-3 font-mono text-xs uppercase tracking-widest text-cyan-neon">
         <span className="text-slate-600">## </span>
         {title}
@@ -81,7 +81,8 @@ export default function ModelCard({ project }: { project: Project }) {
         </p>
       )}
 
-      <div className="mt-8 grid gap-x-10 gap-y-6 lg:grid-cols-2">
+      {/* Two balanced columns: sections stack in each, so a short one never leaves a gap beside a long one */}
+      <div className="mt-8 gap-x-10 lg:columns-2 [&>section:last-child]:mb-0">
         {details.length > 0 && (
           <Section title={card.kind === "model" ? "Model details" : "System details"}>
             <FactTable facts={details} />
