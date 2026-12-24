@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, ChevronDown, Download } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Download, MapPin } from "lucide-react";
 import { education, profile } from "../data/portfolio";
 import MagneticButton from "./MagneticButton";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -91,6 +91,29 @@ export default function Hero() {
         className="relative z-10 mx-auto -mt-24 w-full max-w-6xl px-6 pb-20 lg:mt-0 lg:pb-0"
       >
         <div className="lg:ml-auto lg:w-[46%]">
+          {(profile.availability || profile.location) && (
+            <motion.p
+              variants={item}
+              className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-400"
+            >
+              {profile.availability && (
+                <span className="inline-flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
+                  {profile.availability}
+                </span>
+              )}
+              {profile.location && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-slate-500" aria-hidden />
+                  {profile.location}
+                </span>
+              )}
+            </motion.p>
+          )}
+
           <motion.h1
             variants={item}
             className="font-display text-6xl font-normal leading-[1] tracking-[-0.01em] text-white sm:text-7xl xl:text-8xl"
