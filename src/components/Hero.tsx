@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, ChevronDown, Download } from "lucide-react";
-import { education, profile, projects } from "../data/portfolio";
+import { education, profile } from "../data/portfolio";
 import MagneticButton from "./MagneticButton";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
@@ -48,9 +48,6 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const firstName = profile.name.split(" ").slice(-1)[0];
-  // The main project gets a direct link to its live app
-  const featured = projects.find((p) => p.featured);
-  const featuredLive = featured?.links?.find((l) => l.kind === "live")?.href;
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   const container = {
@@ -145,24 +142,6 @@ export default function Hero() {
               </a>
             </div>
           </motion.div>
-
-          {featured && featuredLive && (
-            <motion.a
-              variants={item}
-              href={featuredLive}
-              target="_blank"
-              rel="noreferrer"
-              className="group mt-8 inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-xs text-slate-400 transition hover:border-cyan-neon/50 hover:text-slate-200"
-            >
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
-              <span className="truncate">
-                Featured: <span className="text-cyan-neon">{featured.title}</span>
-                <span className="text-slate-600"> · </span>
-                {featured.tagline.split(":")[0]}, live now
-              </span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </motion.a>
-          )}
         </div>
       </motion.div>
 

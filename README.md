@@ -11,7 +11,7 @@ The site has a futuristic, neural-network theme and is built with React and Type
 
 | Section | Content |
 | --- | --- |
-| Hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub, and a link to the featured project's live app |
+| Hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub |
 | About | A bio that lights up word by word like an attention model, education, and stat cards with animated mini-charts |
 | Skills | An interactive neural web that bursts open into skill groups and skills as it scrolls into view (click the core to collapse or reopen); phones also get a plain skill list |
 | Experience | Career drawn as a training-loss curve; each internship is a checkpoint. Cards are listed newest first, the checkpoint of the card you're reading lights up, and each card has an animated background showing that kind of work |

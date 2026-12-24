@@ -142,7 +142,7 @@ export type Project = {
   icon: "scan" | "pen" | "eye" | "car";
   links?: ProjectLink[];
   note?: string; // small label, e.g. why there is no code link
-  featured?: boolean; // the main project: shown first, full width, and linked from the hero
+  featured?: boolean; // the main project: shown first, full width, with a preview image
   image?: { src: string; alt: string; width: number; height: number }; // a preview, shown on the featured card
   card?: ModelCard;
 };

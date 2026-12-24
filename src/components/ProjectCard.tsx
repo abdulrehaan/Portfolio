@@ -101,12 +101,6 @@ export default function ProjectCard({ project, index, wide = false }: { project:
 
           <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs">
             <span className="text-violet-neon">project_{String(index + 1).padStart(2, "0")}</span>
-            {project.featured && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-neon/40 bg-cyan-neon/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-cyan-neon">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
-                Featured · live
-              </span>
-            )}
           </div>
           <h3 className="mt-1 text-2xl font-bold text-white transition-colors group-hover:text-cyan-neon">
             {project.title}
