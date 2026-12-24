@@ -7,6 +7,7 @@ export type VizKind = "ring" | "grid" | "bars" | "arc";
 const CYAN = "#34d399";
 const VIOLET = "#a7f3d0";
 const GREY = "#475569";
+const AMBER = "#fbbf24"; // "messy" records, so they read apart from the clean green ones
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Seeded random numbers, so the scattered dots look the same on every visit. */
@@ -22,8 +23,8 @@ function Ring({ on, reduced }: VizProps) {
   const ticks = 25;
   const r = 30;
   return (
-    <div className="flex items-center gap-3">
-      <svg viewBox="0 0 84 84" className="h-16 w-16 shrink-0 transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <svg viewBox="0 0 84 84" className="h-14 w-14 shrink-0 @[12rem]:h-16 @[12rem]:w-16 transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]">
         <defs>
           <linearGradient id="sv-ring" x1="0" x2="1" y1="0" y2="1">
             <stop offset="0%" stopColor={CYAN} />
@@ -121,7 +122,7 @@ function Grid({ on, reduced }: VizProps) {
           <motion.circle
             key={i}
             r="2.2"
-            initial={reduced ? false : { cx: d.sx, cy: d.sy, fill: d.dirty ? VIOLET : "#64748b", opacity: 0.55 }}
+            initial={reduced ? false : { cx: d.sx, cy: d.sy, fill: d.dirty ? AMBER : "#64748b", opacity: 0.55 }}
             animate={on || reduced ? { cx: d.gx, cy: d.gy, fill: d.tone, opacity: 0.9 } : undefined}
             // each column is cleaned as the sweep passes it
             transition={{ delay: 0.3 + (d.col / COLS) * 1.6, duration: 0.5, ease: EASE }}
@@ -129,7 +130,7 @@ function Grid({ on, reduced }: VizProps) {
         ))}
       </svg>
       <p className="mt-2 font-mono text-[10px] text-slate-500">
-        <span className="text-violet-neon">●</span> messy → <span className="text-cyan-neon">●</span> clean
+        <span className="text-amber-400">●</span> messy → <span className="text-cyan-neon">●</span> clean
         <span className="block text-slate-400">−30% inconsistencies</span>
       </p>
     </div>
@@ -145,7 +146,7 @@ function Bars({ on, reduced }: VizProps) {
   return (
     <div className="space-y-2.5">
       {rows.map((r, i) => (
-        <div key={r.label} className="grid grid-cols-[3.6rem_1fr] items-center gap-2 font-mono text-[10px]">
+        <div key={r.label} className="grid grid-cols-[3.2rem_1fr] items-center gap-2 font-mono text-[10px]">
           <span className="text-slate-500">{r.label}</span>
           <div className="relative h-2.5 rounded-full bg-white/5">
             <motion.div
@@ -157,7 +158,7 @@ function Bars({ on, reduced }: VizProps) {
             />
             {r.note && (
               <motion.span
-                className="absolute top-1/2 -translate-y-1/2 pl-2 text-violet-neon"
+                className="absolute top-1/2 -translate-y-1/2 pl-1.5 text-violet-neon"
                 style={{ left: `${r.w * 100}%` }}
                 initial={reduced ? false : { opacity: 0 }}
                 animate={on || reduced ? { opacity: 1 } : undefined}

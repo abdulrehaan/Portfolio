@@ -311,7 +311,11 @@ export const certifications = [
     issuer: "AWS",
     link: "https://drive.google.com/file/d/1o1F6e3LSHjtHgAx7uiSy-6GQRjnBgWNh/view?usp=sharing",
   },
-  { name: "Generative AI Foundations", issuer: "AWS" },
+  {
+    name: "Generative AI Foundations",
+    issuer: "AWS",
+    link: "https://drive.google.com/file/d/1P-GQfalWTZHjpaFARqJS-CZSNtY8xaDB/view?usp=sharing",
+  },
   {
     name: "AI, Machine Learning & Deep Learning Applications",
     issuer: "NIT Warangal",

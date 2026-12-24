@@ -53,8 +53,8 @@ export default function About() {
     <section id="about" className="relative mx-auto max-w-6xl px-6 py-28">
       <SectionHeading title="Who I am" />
 
-      <div className="grid gap-10 lg:grid-cols-5">
-        <Reveal className="lg:col-span-3" x={-40} y={0}>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <Reveal x={-40} y={0}>
           <AttentionBio paragraphs={BIO} links={LINKS} />
 
           <div className="glass mt-8 flex items-start gap-4 rounded-2xl p-6">
@@ -71,13 +71,13 @@ export default function About() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1}>
               <div
-                className="glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(52,211,153,0.07)]"
+                className="glass group @container relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(52,211,153,0.07)]"
               >
-                <p className="text-3xl font-bold text-white md:text-4xl">
+                <p className="whitespace-nowrap text-2xl font-bold text-white @[9.5rem]:text-3xl @[13rem]:text-4xl">
                   <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} />
                 </p>
                 <p className="mt-2 text-sm text-slate-400">{s.label}</p>
