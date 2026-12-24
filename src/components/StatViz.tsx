@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { Eye } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export type VizKind = "ring" | "grid" | "bars" | "arc";
 
@@ -16,7 +16,8 @@ function rng(seed: number) {
 
 type VizProps = { on: boolean; reduced: boolean };
 
-// ---------- 92% accuracy: a ring that fills, with 25 ticks (each 4%): correct in cyan, wrong in grey ----------
+// ---------- 90%+ accuracy: a ring that fills, with 25 ticks (each 4%): correct in cyan, wrong in grey ----------
+const ACCURACY = 0.9;
 function Ring({ on, reduced }: VizProps) {
   const ticks = 25;
   const r = 30;
@@ -31,7 +32,7 @@ function Ring({ on, reduced }: VizProps) {
         </defs>
         {Array.from({ length: ticks }, (_, i) => {
           const a = (i / ticks) * Math.PI * 2 - Math.PI / 2;
-          const correct = (i + 1) / ticks <= 0.92;
+          const correct = (i + 1) / ticks <= ACCURACY;
           const [c, s] = [Math.cos(a), Math.sin(a)];
           return (
             <motion.line
@@ -60,7 +61,7 @@ function Ring({ on, reduced }: VizProps) {
           strokeLinecap="round"
           transform="rotate(-90 42 42)"
           initial={reduced ? false : { pathLength: 0 }}
-          animate={on || reduced ? { pathLength: 0.92 } : undefined}
+          animate={on || reduced ? { pathLength: ACCURACY } : undefined}
           transition={{ duration: 1.6, ease: EASE, delay: 0.2 }}
         />
       </svg>
@@ -72,7 +73,7 @@ function Ring({ on, reduced }: VizProps) {
           <span className="h-1.5 w-1.5 rounded-full bg-slate-600" /> wrong
         </p>
         <p className="flex items-center gap-1.5 text-slate-600">
-          <Eye className="h-3 w-3" /> eye state
+          <Mail className="h-3 w-3" /> spam · fraud
         </p>
       </div>
     </div>

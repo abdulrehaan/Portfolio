@@ -31,7 +31,7 @@ export const stats: {
   decimals?: number;
   viz: "ring" | "grid" | "bars" | "arc";
 }[] = [
-  { value: 92, suffix: "%", label: "Drowsiness detection accuracy", viz: "ring" },
+  { value: 90, suffix: "%+", label: "Spam & fraud detection accuracy", viz: "ring" },
   { value: 10000, suffix: "+", label: "Records cleaned & analysed", viz: "grid" },
   { value: 40, suffix: "%", label: "Content time saved with GenCopy", viz: "bars" },
   { value: 8.16, suffix: "", label: "CGPA · B.Tech AI", decimals: 2, viz: "arc" },
@@ -142,7 +142,6 @@ export type Project = {
   icon: "scan" | "pen" | "eye" | "car";
   links?: ProjectLink[];
   note?: string; // small label, e.g. why there is no code link
-  illustration?: "drowsiness"; // an animated "how it works" diagram shown in the card
   featured?: boolean; // the main project: shown first, full width, and linked from the hero
   image?: { src: string; alt: string; width: number; height: number }; // a preview, shown on the featured card
   card?: ModelCard;
@@ -248,56 +247,6 @@ export const projects: Project[] = [
         { text: "Not yet evaluated separately for night, rain or motion blur" },
       ],
     },
-  },
-  {
-    title: "Driver Drowsiness Detection",
-    tagline: "Real-time fatigue alerts with VGG16",
-    problem: "Drowsy drivers often don't notice their own fatigue until it is too late.",
-    built:
-      "A real-time system that watches the driver's eyes through a camera, classifies them with a VGG16 model fine-tuned by transfer learning, and sounds an alert.",
-    impact: "~92% accuracy and 25% fewer false alerts, with 40% less training time thanks to transfer learning.",
-    metric: { value: "~92%", label: "detection accuracy" },
-    tech: ["VGG16", "CNN", "Transfer Learning", "Python"],
-    icon: "eye",
-    illustration: "drowsiness",
-    card: {
-      kind: "model",
-      overview:
-        "A CNN classifier that watches a driver's eyes through a camera and raises an alert when it detects signs of drowsiness.",
-      details: [
-        { label: "Architecture", value: "VGG16, fine-tuned with transfer learning" },
-        { label: "Task", value: "Real-time drowsiness classification" },
-        { label: "Input", value: "Live camera feed of the driver" },
-        { label: "Output", value: "Drowsy / alert state, with an alarm" },
-        { label: "Classes", value: "e.g. eyes open / eyes closed", todo: true },
-        { label: "Framework", value: "e.g. TensorFlow / Keras", todo: true },
-      ],
-      data: [
-        { label: "Dataset", value: "e.g. MRL Eye Dataset", todo: true },
-        { label: "Dataset size", value: "e.g. 8,000 eye images", todo: true },
-      ],
-      metrics: [
-        { label: "Accuracy", value: "~92%", score: 0.92 },
-        { label: "False alerts after optimisation", value: "−25%" },
-        { label: "Training time with transfer learning", value: "−40%" },
-        { label: "Precision / recall", value: "—", todo: true },
-      ],
-      intendedUse: [{ text: "Warning a driver in real time when they show signs of fatigue" }],
-      limitations: [
-        { text: "Conditions where it struggles, e.g. low light, sunglasses, head turned away", todo: true },
-      ],
-    },
-  },
-  {
-    title: "Obstacle-Avoidance Surveillance Vehicle",
-    tagline: "Autonomous sensor-driven robot",
-    problem: "A surveillance robot is only useful if it can move around an area without someone steering it.",
-    built:
-      "An autonomous vehicle with sensor-based obstacle avoidance that streams a live monitoring feed, with the hardware and software integrated end to end.",
-    impact: "Navigates on its own, reacting to obstacles in real time while streaming video.",
-    metric: { value: "Real-time", label: "obstacle response" },
-    tech: ["Embedded Systems", "Sensors", "Robotics"],
-    icon: "car",
   },
 ];
 

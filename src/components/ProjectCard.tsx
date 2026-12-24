@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import type { Project, ProjectLink } from "../data/portfolio";
 import ModelCardDialog from "./ModelCardDialog";
-import DrowsinessFlow from "./DrowsinessFlow";
 
 const icons: Record<Project["icon"], LucideIcon> = { scan: ScanEye, pen: PenTool, eye: Eye, car: Car };
 
@@ -28,12 +27,12 @@ const linkKinds: Record<ProjectLink["kind"], { label: string; Icon: LucideIcon }
 };
 
 /** Project card with 3D tilt and a spotlight that follows the cursor. */
-export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+export default function ProjectCard({ project, index, wide = false }: { project: Project; index: number; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  // The wide featured card tilts less, so it doesn't swing too far at the edges
-  const tilt = project.featured ? 4 : 10;
+  // Full-width cards tilt less, so they don't swing too far at the edges
+  const tilt = wide ? 4 : 10;
   const rotateX = useSpring(useTransform(py, [0, 1], [tilt, -tilt]), { stiffness: 180, damping: 18 });
   const rotateY = useSpring(useTransform(px, [0, 1], [-tilt, tilt]), { stiffness: 180, damping: 18 });
   const mx = useTransform(px, (v) => `${v * 100}%`);
@@ -42,6 +41,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const Icon = icons[project.icon];
   const [cardOpen, setCardOpen] = useState(false);
   const showImage = Boolean(project.featured && project.image);
+  // A full-width card with no image lays Problem, Built and Impact out side by side
+  const spread = wide && !showImage;
   const liveHref = project.links?.find((l) => l.kind === "live")?.href;
   const closeCard = useCallback(() => setCardOpen(false), []);
 
@@ -62,7 +63,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay: (index % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
       style={{ perspective: 1000 }}
-      className={project.featured ? "md:col-span-2" : undefined}
+      className={wide ? "md:col-span-2" : undefined}
     >
       <motion.article
         ref={ref}
@@ -111,8 +112,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             {project.title}
           </h3>
           <p className="mt-1 text-sm text-slate-300">{project.tagline}</p>
-          {project.illustration === "drowsiness" && <DrowsinessFlow />}
-          <dl className="mt-5 space-y-3">
+          <dl className={spread ? "mt-6 grid gap-6 lg:grid-cols-3" : "mt-5 space-y-3"}>
             {(
               [
                 ["Problem", project.problem],
@@ -120,8 +120,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 ["Impact", project.impact],
               ] as const
             ).map(([label, text]) => (
-              <div key={label} className="sm:grid sm:grid-cols-[4.75rem_1fr] sm:gap-3">
-                <dt className="font-mono sm:pt-0.5 text-[11px] uppercase tracking-wider text-violet-neon">{label}</dt>
+              <div key={label} className={spread ? "lg:border-l lg:border-white/5 lg:pl-5 lg:first:border-l-0 lg:first:pl-0" : "sm:grid sm:grid-cols-[4.75rem_1fr] sm:gap-3"}>
+                <dt className={`font-mono text-[11px] uppercase tracking-wider text-violet-neon ${spread ? "mb-1.5" : "sm:pt-0.5"}`}>{label}</dt>
                 <dd
                   className={`text-sm leading-relaxed ${label === "Impact" ? "font-medium text-slate-200" : "text-slate-400"}`}
                 >
