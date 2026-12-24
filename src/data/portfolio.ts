@@ -6,9 +6,6 @@ export const profile = {
   role: "AI Engineer",
   // One line under the role in the hero.
   punchline: "I build computer vision and GenAI apps, from raw data to working product.",
-  // Shown in a small line above the greeting; set either to "" to hide it.
-  location: "Hyderabad, India",
-  availability: "Open to opportunities",
   taglines: ["AI Engineer", "Machine Learning", "Computer Vision", "Generative AI"],
   summary:
     "I build AI systems that turn raw data into decisions: computer-vision models that spot road hazards, deep-learning pipelines for real-time safety, and LLM-powered tools that automate content work. I care about clean data, measurable results and shipping things people can actually use.",
