@@ -113,17 +113,6 @@ body {
   );
 }
 
-/* Blinking terminal caret */
-.caret::after {
-  content: "▋";
-  margin-left: 2px;
-  color: var(--color-cyan-neon);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
 .glow-cyan {
   box-shadow: 0 0 0 1px rgb(52 211 153 / 0.4), 0 0 24px rgb(52 211 153 / 0.25);
 }
@@ -132,8 +121,7 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .text-gradient,
-  .caret::after {
+  .text-gradient {
     animation: none;
   }
 }

@@ -19,7 +19,7 @@ previous and next page at the bottom.
 | Home: hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub |
 | About | A bio that lights up word by word like an attention model, education, stat cards with animated mini-charts, then "My journey" (a timeline from 2022 to now), "What I bring" (three areas, each linked to the proof) and "How I work" (four principles) |
 | Skills | An interactive neural web that bursts open into skill groups and skills as it scrolls into view (click the core to collapse or reopen); phones also get a plain skill list |
-| Experience | Career drawn as a training-loss curve; each internship is a checkpoint. Cards are listed newest first, the checkpoint of the card you're reading lights up, and each card has an animated background showing that kind of work |
+| Experience | A calm editorial timeline, newest role first: dates on the left, the company in a serif heading, then the role, highlights and tools. The line between them fills in as you scroll, and the current role is marked "Now" |
 | Projects | GenCopy first as a full-width featured card with a preview of the app and a "Try it live" button, then RoadGuard AI with a looping demo clip of a real run of the app; each card follows Problem → Built → Impact and links down to its full model or system card (model details, data, evaluation, limitations), shown in depth further down the page |
 | Certifications | Courses and certificates that spiral out from the centre over a slowly turning spiral |
 | Contact | Email (with a copy button), LinkedIn and GitHub |
