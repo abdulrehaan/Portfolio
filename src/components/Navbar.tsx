@@ -37,9 +37,8 @@ export default function Navbar() {
               <NavLink
                 to={`/${l.id}`}
                 end
-                data-text={l.label}
                 className={({ isActive }) =>
-                  `glitch relative font-mono text-sm transition-colors ${
+                  `relative font-mono text-sm transition-colors ${
                     isActive ? "text-cyan-neon" : "text-slate-400 hover:text-white"
                   }`
                 }

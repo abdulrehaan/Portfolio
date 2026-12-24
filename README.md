@@ -17,7 +17,7 @@ previous and next page at the bottom.
 | Page | Content |
 | --- | --- |
 | Home: hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub |
-| About | A bio that lights up word by word like an attention model, education, and stat cards with animated mini-charts |
+| About | A bio that lights up word by word like an attention model, education, stat cards with animated mini-charts, then "My journey" (a timeline from 2022 to now), "What I bring" (three areas, each linked to the proof) and "How I work" (four principles) |
 | Skills | An interactive neural web that bursts open into skill groups and skills as it scrolls into view (click the core to collapse or reopen); phones also get a plain skill list |
 | Experience | Career drawn as a training-loss curve; each internship is a checkpoint. Cards are listed newest first, the checkpoint of the card you're reading lights up, and each card has an animated background showing that kind of work |
 | Projects | GenCopy first as a full-width featured card with a preview of the app and a "Try it live" button, then RoadGuard AI with a looping demo clip of a real run of the app; each card follows Problem → Built → Impact and links down to its full model or system card (model details, data, evaluation, limitations), shown in depth further down the page |
@@ -39,7 +39,7 @@ previous and next page at the bottom.
 - Scroll-triggered reveals, count-up stats and a timeline that fills as you scroll
 - Skill web drawn on a canvas, with data pulses, hover highlighting and a phone layout
 - Full model and system cards on the Projects page, with score bars for evaluation metrics
-- Project cards with 3D tilt and a cursor spotlight, magnetic buttons, glitch nav links and a custom neon cursor
+- Project cards with 3D tilt and a cursor spotlight, and magnetic buttons
 - Responsive layout with a mobile menu
 - Honours `prefers-reduced-motion`: heavy animations are turned off
 

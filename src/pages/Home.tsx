@@ -140,7 +140,7 @@ export default function Home() {
                 return (
                   <div
                     key={p.title}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)]"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.07)]"
                   >
                     {preview && (
                       <Link to="/projects" tabIndex={-1} aria-hidden className="block aspect-[16/9] overflow-hidden">
@@ -224,7 +224,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-neon to-violet-neon px-6 py-3 font-mono text-sm font-semibold text-void shadow-[0_0_30px_rgba(34,211,238,0.35)] transition hover:shadow-[0_0_45px_rgba(168,85,247,0.6)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-neon to-violet-neon px-6 py-3 font-mono text-sm font-semibold text-void shadow-[0_0_30px_rgba(34,211,238,0.17)] transition hover:shadow-[0_0_45px_rgba(168,85,247,0.3)]"
                 >
                   <Mail className="h-4 w-4" /> Email me
                 </a>

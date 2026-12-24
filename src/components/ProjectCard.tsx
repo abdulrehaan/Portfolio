@@ -71,8 +71,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
         onMouseMove={onMove}
         onMouseLeave={reset}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        data-cursor="hover"
-        className="glass group relative h-full overflow-hidden rounded-3xl p-8 transition-[border-color,box-shadow] duration-500 hover:border-cyan-neon/40 hover:shadow-[0_20px_60px_-15px_rgba(34,211,238,0.35)]"
+        className="glass group relative h-full overflow-hidden rounded-3xl p-8 transition-[border-color,box-shadow] duration-500 hover:border-cyan-neon/40 hover:shadow-[0_20px_60px_-15px_rgba(34,211,238,0.17)]"
       >
         <motion.div
           aria-hidden
@@ -91,7 +90,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
         >
           <div>
           <div className="flex items-start justify-between gap-4">
-            <div className="rounded-2xl border border-cyan-neon/20 bg-cyan-neon/5 p-3 text-cyan-neon transition duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(34,211,238,0.5)]">
+            <div className="rounded-2xl border border-cyan-neon/20 bg-cyan-neon/5 p-3 text-cyan-neon transition duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(34,211,238,0.25)]">
               <Icon className="h-7 w-7" />
             </div>
             <div className="text-right">
@@ -142,7 +141,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
               {project.card && (
                 <a
                   href={`#${slugOf(project.title)}-card`}
-                  className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]"
+                  className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(34,211,238,0.17)]"
                 >
                   <FileText className="h-4 w-4" />
                   Read the {project.card.kind === "model" ? "model" : "system"} card
@@ -161,7 +160,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
                     rel="noreferrer"
                     className={
                       primary
-                        ? "inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-neon to-violet-neon px-4 py-2 font-mono text-xs font-semibold text-void shadow-[0_0_20px_rgba(34,211,238,0.35)] transition hover:shadow-[0_0_30px_rgba(168,85,247,0.55)]"
+                        ? "inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-neon to-violet-neon px-4 py-2 font-mono text-xs font-semibold text-void shadow-[0_0_20px_rgba(34,211,238,0.17)] transition hover:shadow-[0_0_30px_rgba(168,85,247,0.28)]"
                         : "inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-xs text-slate-300 transition hover:border-violet-neon hover:text-violet-neon"
                     }
                   >
@@ -187,7 +186,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
               target="_blank"
               rel="noreferrer"
               aria-label={`Open ${project.title}${liveHref ? " live" : ""}`}
-              className="mt-8 block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.45)] transition duration-500 hover:border-cyan-neon/50 lg:mt-0"
+              className="mt-8 block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.23)] transition duration-500 hover:border-cyan-neon/50 lg:mt-0"
             >
               <img
                 src={project.image.src}
@@ -201,7 +200,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
           )}
           {showVideo && project.video && (
             <figure className="mt-8 lg:mt-0">
-              <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.45)]">
+              <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.23)]">
                 {reduceMotion ? (
                   <img
                     src={project.video.poster}

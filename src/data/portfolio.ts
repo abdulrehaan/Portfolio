@@ -37,6 +37,46 @@ export const stats: {
   { value: 8.16, suffix: "", label: "CGPA · B.Tech AI", decimals: 2, viz: "arc" },
 ];
 
+// About page: the path so far, oldest first.
+export const journey: { when: string; title: string; text: string }[] = [
+  { when: "2022", title: "Started a B.Tech in AI", text: "Began a B.Tech in Artificial Intelligence at Vidya Jyothi Institute of Technology." },
+  { when: "Mar 2024", title: "ML Intern · CodSoft", text: "Built spam and fraud classifiers with 90–95% accuracy, from raw data to evaluation." },
+  { when: "May 2025", title: "Data Science Intern · Shadowfox", text: "Cleaned 10,000+ records and turned the analysis into clear reports." },
+  { when: "2026", title: "Graduated", text: "Completed the B.Tech with a CGPA of 8.16." },
+  { when: "Sep 2026", title: "AI Intern · Altaric Consulting", text: "Building computer-vision models for real products, including RoadGuard AI." },
+  { when: "Now", title: "GenCopy goes live", text: "Shipped an AI marketing studio that anyone can try." },
+];
+
+// About page: what I bring, each with a link to the proof.
+export const pillars: { icon: "vision" | "genai" | "data"; title: string; text: string; proof: { label: string; to: string } }[] = [
+  {
+    icon: "vision",
+    title: "Computer Vision",
+    text: "Detection models that find things in photos and video, trained, evaluated honestly and built into an app people use.",
+    proof: { label: "RoadGuard AI", to: "/projects#roadguard-ai-card" },
+  },
+  {
+    icon: "genai",
+    title: "Generative AI",
+    text: "LLM-powered tools with careful prompts, safeguards and a real interface, not just a demo notebook.",
+    proof: { label: "GenCopy, live", to: "/projects#gencopy-card" },
+  },
+  {
+    icon: "data",
+    title: "Data & Machine Learning",
+    text: "Cleaning messy data, finding the patterns in it and building classifiers that hold up on new data.",
+    proof: { label: "CodSoft & Shadowfox", to: "/experience" },
+  },
+];
+
+// About page: how I work.
+export const principles: { icon: "data" | "measure" | "ship" | "simple"; title: string; text: string }[] = [
+  { icon: "data", title: "Data before models", text: "Most of the accuracy is won by cleaning and understanding the data, so that's where I start." },
+  { icon: "measure", title: "Measure honestly", text: "I report the numbers that matter, including where a model fails, as in my model cards." },
+  { icon: "ship", title: "Ship it", text: "A model is only useful once people can use it. GenCopy is live for anyone to try." },
+  { icon: "simple", title: "Keep it simple", text: "The smallest model that does the job well, explained in plain words." },
+];
+
 // `short` is the label used on small screens, where the full title doesn't fit.
 export const skillGroups = [
   { title: "Languages & Frameworks", short: "Code", skills: ["Python", "SQL", "PyTorch", "OpenCV"] },

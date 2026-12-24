@@ -627,7 +627,7 @@ export default function SkillWeb({ className }: Props) {
   }, [reduced]);
 
   return (
-    <div ref={wrapRef} className={`relative ${className ?? ""}`} data-cursor="hover">
+    <div ref={wrapRef} className={`relative ${className ?? ""}`}>
       <canvas ref={canvasRef} className="block h-full w-full touch-manipulation" aria-hidden="true" />
       {/* Keyboard control for the core. Mouse and touch go to the canvas underneath. */}
       <button

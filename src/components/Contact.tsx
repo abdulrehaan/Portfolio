@@ -7,7 +7,7 @@ import MagneticButton from "./MagneticButton";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
 const cardClass =
-  "glass hud group relative flex flex-col items-center gap-3 rounded-2xl p-6 transition duration-500 hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(34,211,238,0.2)]";
+  "glass hud group relative flex flex-col items-center gap-3 rounded-2xl p-6 transition duration-500 hover:-translate-y-2 hover:shadow-[0_0_40px_rgba(34,211,238,0.1)]";
 const iconClass =
   "rounded-full border border-cyan-neon/30 p-3 text-cyan-neon transition duration-500 group-hover:scale-110 group-hover:border-violet-neon group-hover:text-violet-neon";
 

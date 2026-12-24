@@ -7,9 +7,9 @@ export type Seg = string | { id: string; text: string; tone: Tone };
 export type Link = { from: string; to: string; tone: Tone };
 
 const TONE_CLASS: Record<Tone, string> = {
-  cyan: "text-cyan-neon [text-shadow:0_0_14px_rgba(34,211,238,0.45)]",
-  violet: "text-violet-neon [text-shadow:0_0_14px_rgba(168,85,247,0.45)]",
-  blue: "text-blue-neon [text-shadow:0_0_14px_rgba(96,165,250,0.45)]",
+  cyan: "text-cyan-neon [text-shadow:0_0_14px_rgba(34,211,238,0.2)]",
+  violet: "text-violet-neon [text-shadow:0_0_14px_rgba(168,85,247,0.2)]",
+  blue: "text-blue-neon [text-shadow:0_0_14px_rgba(96,165,250,0.2)]",
   white: "text-white",
   soft: "text-slate-200",
 };
@@ -154,7 +154,6 @@ export default function AttentionBio({ paragraphs, links }: { paragraphs: Seg[][
                   onMouseEnter={linked ? () => setHover(seg.id) : undefined}
                   onMouseLeave={linked ? () => setHover(null) : undefined}
                   onClick={linked ? () => setHover((h) => (h === seg.id ? null : seg.id)) : undefined}
-                  data-cursor={linked ? "hover" : undefined}
                   className={`rounded transition-[color,background-color,text-shadow] duration-500 ${
                     lit ? TONE_CLASS[seg.tone] : ""
                   } ${hover === seg.id || partnerOf(seg.id) ? "bg-white/[0.06]" : ""}`}

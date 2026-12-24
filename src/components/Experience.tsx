@@ -195,7 +195,6 @@ export default function Experience() {
             return (
               <Reveal key={job.company}>
                 <article
-                  data-cursor="hover"
                   className="glass group relative overflow-hidden rounded-2xl transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1"
                   style={{
                     borderColor: isActive ? `rgba(${acc},0.55)` : undefined,

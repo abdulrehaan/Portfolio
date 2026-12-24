@@ -31,7 +31,7 @@ export default function MagneticButton({ children, href, variant = "primary", do
 
   const styles =
     variant === "primary"
-      ? "bg-gradient-to-r from-cyan-neon to-violet-neon text-void font-semibold shadow-[0_0_30px_rgba(34,211,238,0.35)] hover:shadow-[0_0_45px_rgba(168,85,247,0.6)]"
+      ? "bg-gradient-to-r from-cyan-neon to-violet-neon text-void font-semibold shadow-[0_0_30px_rgba(34,211,238,0.17)] hover:shadow-[0_0_45px_rgba(168,85,247,0.3)]"
       : "border border-cyan-neon/40 text-cyan-neon hover:bg-cyan-neon/10 hover:border-cyan-neon";
 
   return (

@@ -28,7 +28,7 @@ export default function Projects() {
           .filter((p) => p.card)
           .map((p) => (
             <Reveal key={p.title}>
-              <article id={`${slugOf(p.title)}-card`} className="scroll-mt-28">
+              <article id={`${slugOf(p.title)}-card`} className="scroll-mt-40">
                 <h2 className="text-3xl font-bold text-white md:text-4xl">
                   {p.title}: {p.card!.kind === "model" ? "model" : "system"} card
                 </h2>

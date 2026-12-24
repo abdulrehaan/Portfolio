@@ -26,7 +26,7 @@ body {
   color: white;
 }
 
-/* Thin neon scrollbar */
+/* Thin, quiet scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -47,17 +47,6 @@ body {
   mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
 }
 
-/* CRT scanlines over the whole page */
-.scanlines {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgb(255 255 255 / 0.018) 3px,
-    transparent 4px
-  );
-}
-
 .text-gradient {
   /* Starts and ends on the same colour, so the shimmer loops with no visible seam. */
   background: linear-gradient(
@@ -72,7 +61,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 6s linear infinite;
+  animation: shimmer 12s linear infinite;
 }
 
 @keyframes shimmer {
@@ -123,39 +112,6 @@ body {
   border-color: var(--color-violet-neon);
 }
 
-/* Glitch effect for nav links on hover */
-.glitch {
-  position: relative;
-}
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.glitch:hover::before {
-  opacity: 0.8;
-  color: var(--color-cyan-neon);
-  animation: glitch-a 0.35s steps(2) infinite;
-}
-.glitch:hover::after {
-  opacity: 0.8;
-  color: var(--color-violet-neon);
-  animation: glitch-b 0.35s steps(2) infinite;
-}
-@keyframes glitch-a {
-  0% { transform: translate(0); clip-path: inset(0 0 60% 0); }
-  50% { transform: translate(-2px, -1px); clip-path: inset(40% 0 20% 0); }
-  100% { transform: translate(2px, 1px); clip-path: inset(70% 0 0 0); }
-}
-@keyframes glitch-b {
-  0% { transform: translate(0); clip-path: inset(60% 0 0 0); }
-  50% { transform: translate(2px, 1px); clip-path: inset(10% 0 60% 0); }
-  100% { transform: translate(-2px, -1px); clip-path: inset(0 0 70% 0); }
-}
-
 /* Blinking terminal caret */
 .caret::after {
   content: "▋";
@@ -169,15 +125,6 @@ body {
 
 .glow-cyan {
   box-shadow: 0 0 0 1px rgb(34 211 238 / 0.4), 0 0 24px rgb(34 211 238 / 0.25);
-}
-
-/* Hide the native cursor only on devices with a fine pointer, where CursorGlow is active */
-@media (pointer: fine) {
-  .custom-cursor,
-  .custom-cursor a,
-  .custom-cursor button {
-    cursor: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

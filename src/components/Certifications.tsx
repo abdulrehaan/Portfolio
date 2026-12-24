@@ -150,7 +150,7 @@ export default function Certifications() {
               </>
             );
             const cls =
-              "glass group flex h-full items-start gap-4 rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)]";
+              "glass group flex h-full items-start gap-4 rounded-2xl p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-neon/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.07)]";
             const o = offsets?.[i];
             const path = o ? spiralKeyframes(o.dx, o.dy) : null;
             return (

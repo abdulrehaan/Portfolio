@@ -10,7 +10,7 @@ export default function NotFound() {
       <p className="mt-3 text-slate-400">The link may be old or mistyped.</p>
       <Link
         to="/"
-        className="mt-8 rounded-full bg-gradient-to-r from-cyan-neon to-violet-neon px-6 py-3 font-semibold text-void shadow-[0_0_30px_rgba(34,211,238,0.35)]"
+        className="mt-8 rounded-full bg-gradient-to-r from-cyan-neon to-violet-neon px-6 py-3 font-semibold text-void shadow-[0_0_30px_rgba(34,211,238,0.17)]"
       >
         Back to home
       </Link>
