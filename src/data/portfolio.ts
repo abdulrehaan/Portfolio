@@ -143,10 +143,59 @@ export type Project = {
   links?: ProjectLink[];
   note?: string; // small label, e.g. why there is no code link
   illustration?: "drowsiness"; // an animated "how it works" diagram shown in the card
+  featured?: boolean; // the main project: shown first, full width, and linked from the hero
+  image?: { src: string; alt: string; width: number; height: number }; // a preview, shown on the featured card
   card?: ModelCard;
 };
 
 export const projects: Project[] = [
+  {
+    title: "GenCopy",
+    featured: true,
+    image: {
+      src: "/projects/gencopy.webp",
+      alt: "GenCopy: name the product, get the ad. Beside it, an example social post for a desk lamp.",
+      width: 960,
+      height: 504,
+    },
+    tagline: "AI marketing studio: name the product, get the ad",
+    problem: "Writing marketing copy by hand for every product and campaign takes a lot of time.",
+    built:
+      "A Next.js web app that turns a product name and audience into social posts, product descriptions, emails or ad slogans in three tones, using an open-weight LLM on Groq, with ready-to-post, on-brand social images from FLUX.1 and quick edits that don't start over.",
+    impact: "Cut manual content-creation time by about 40%, and it's live for anyone to try.",
+    metric: { value: "~40%", label: "less manual writing time" },
+    tech: ["Next.js", "TypeScript", "Groq", "FLUX.1", "Prompt Engineering"],
+    icon: "pen",
+    links: [
+      { kind: "live", href: "https://gencopy-studio.vercel.app" },
+      { kind: "code", href: "https://github.com/abdulrehaan/GC" },
+    ],
+    card: {
+      kind: "system",
+      overview:
+        "A web app built on hosted open-weight models: it turns a short product brief into marketing copy in the chosen format and tone, and can create a matching concept image.",
+      details: [
+        { label: "Text model", value: "openai/gpt-oss-120b on Groq, with gpt-oss-20b as a backup when it is busy" },
+        { label: "Image model", value: "FLUX.1 schnell on Cloudflare Workers AI" },
+        { label: "Approach", value: "Prompt templates per content type and tone; key features treated as facts; markdown clean-up" },
+        { label: "Input", value: "Product name, target audience, content type, tone, optional key features" },
+        { label: "Output", value: "Social post, product description, promotional email or ad slogans, plus an optional image; social posts get a ready-to-post image in post, square or story size, with an editable headline and your logo and brand colour" },
+        { label: "Editing", value: "Quick edits (shorter, more fun, new headline) without starting again; the last 8 drafts are kept in the browser" },
+        { label: "Safeguards", value: "API keys stay on the server; per-visitor rate limit; image failures never affect the copy; your own photo, logo and brand colour never leave your device" },
+      ],
+      metrics: [
+        { label: "Manual writing time saved", value: "~40%", score: 0.4 },
+        { label: "How the 40% was measured", value: "e.g. timed 20 briefs before / after", todo: true },
+      ],
+      intendedUse: [{ text: "Drafting marketing copy quickly, for a person to review and edit before publishing" }],
+      limitations: [
+        { text: "Can make up product features that weren't in the brief, so copy must be checked against the real product" },
+        { text: "AI images are concepts, not photos of the actual product, so real products should use their own photo in social posts" },
+        { text: "Runs on free API allowances: each visitor gets 5 drafts or edits and 5 images every 10 minutes" },
+        { text: "Briefs are sent to Groq and Cloudflare, so confidential information shouldn't be entered" },
+      ],
+    },
+  },
   {
     title: "RoadGuard AI",
     tagline: "Pothole & road-damage detection with computer vision",
@@ -197,46 +246,6 @@ export const projects: Project[] = [
         { text: "Water-filled potholes and unpaved or gravel roads remain weak spots" },
         { text: "Detects only the four classes; repairs, manholes, ruts and other damage are not covered" },
         { text: "Not yet evaluated separately for night, rain or motion blur" },
-      ],
-    },
-  },
-  {
-    title: "GenCopy",
-    tagline: "AI marketing studio: name the product, get the ad",
-    problem: "Writing marketing copy by hand for every product and campaign takes a lot of time.",
-    built:
-      "A Next.js web app that turns a product name and audience into social posts, product descriptions, emails or ad slogans in three tones, using an open-weight LLM on Groq, with ready-to-post, on-brand social images from FLUX.1 and quick edits that don't start over.",
-    impact: "Cut manual content-creation time by about 40%, and it's live for anyone to try.",
-    metric: { value: "~40%", label: "less manual writing time" },
-    tech: ["Next.js", "TypeScript", "Groq", "FLUX.1", "Prompt Engineering"],
-    icon: "pen",
-    links: [
-      { kind: "live", href: "https://gencopy-studio.vercel.app" },
-      { kind: "code", href: "https://github.com/abdulrehaan/GC" },
-    ],
-    card: {
-      kind: "system",
-      overview:
-        "A web app built on hosted open-weight models: it turns a short product brief into marketing copy in the chosen format and tone, and can create a matching concept image.",
-      details: [
-        { label: "Text model", value: "openai/gpt-oss-120b on Groq, with gpt-oss-20b as a backup when it is busy" },
-        { label: "Image model", value: "FLUX.1 schnell on Cloudflare Workers AI" },
-        { label: "Approach", value: "Prompt templates per content type and tone; key features treated as facts; markdown clean-up" },
-        { label: "Input", value: "Product name, target audience, content type, tone, optional key features" },
-        { label: "Output", value: "Social post, product description, promotional email or ad slogans, plus an optional image; social posts get a ready-to-post image in post, square or story size, with an editable headline and your logo and brand colour" },
-        { label: "Editing", value: "Quick edits (shorter, more fun, new headline) without starting again; the last 8 drafts are kept in the browser" },
-        { label: "Safeguards", value: "API keys stay on the server; per-visitor rate limit; image failures never affect the copy; your own photo, logo and brand colour never leave your device" },
-      ],
-      metrics: [
-        { label: "Manual writing time saved", value: "~40%", score: 0.4 },
-        { label: "How the 40% was measured", value: "e.g. timed 20 briefs before / after", todo: true },
-      ],
-      intendedUse: [{ text: "Drafting marketing copy quickly, for a person to review and edit before publishing" }],
-      limitations: [
-        { text: "Can make up product features that weren't in the brief, so copy must be checked against the real product" },
-        { text: "AI images are concepts, not photos of the actual product, so real products should use their own photo in social posts" },
-        { text: "Runs on free API allowances: each visitor gets 5 drafts or edits and 5 images every 10 minutes" },
-        { text: "Briefs are sent to Groq and Cloudflare, so confidential information shouldn't be entered" },
       ],
     },
   },

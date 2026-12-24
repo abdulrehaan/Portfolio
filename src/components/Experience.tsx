@@ -6,8 +6,6 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useSpring,
-  useTransform,
 } from "motion/react";
 import { experience } from "../data/portfolio";
 import SectionHeading from "./SectionHeading";
@@ -62,9 +60,12 @@ export default function Experience() {
   const chartRef = useRef<HTMLDivElement>(null);
   const chartInView = useInView(chartRef, { once: true, margin: "-80px" });
 
-  // Oldest first, so the curve is drawn left to right as you read down.
+  // The curve runs oldest to newest along the time axis; the cards list newest first.
   const jobs = useMemo(() => [...experience].reverse(), []);
+  const cards = experience;
   const n = jobs.length;
+  // Card k (newest first) is checkpoint n - 1 - k on the curve.
+  const epochOf = (k: number) => n - 1 - k;
 
   // Place each checkpoint on the time axis at the month the job ended (or now).
   const { geometry, checkpoints, ticks } = useMemo(() => {
@@ -86,10 +87,10 @@ export default function Experience() {
     return { geometry: buildCurve(ts), checkpoints, ticks };
   }, [jobs]);
 
-  // Scroll through the cards → draw the curve. Each checkpoint is reached as its card crosses the middle of the screen.
+  // Scrolling through the cards picks the card being read, and lights up its checkpoint on the curve.
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 55%", "end 55%"] });
   // Where each card's middle sits in the list (0–1), measured, since cards differ in height.
-  const centers = useRef(jobs.map((_, i) => (i + 0.5) / n));
+  const centers = useRef(cards.map((_, i) => (i + 0.5) / n));
   useEffect(() => {
     const list = listRef.current!;
     const measure = () => {
@@ -104,28 +105,16 @@ export default function Experience() {
     ro.observe(list);
     return () => ro.disconnect();
   }, []);
-  const mapped = useTransform(scrollYProgress, (p) => {
-    // piecewise-linear: list start → 0, card i's middle → checkpoint i, list end → 1
-    const xs = [0, ...centers.current, 1];
-    const ys = [0, ...geometry.checkpointFracs, 1];
-    if (p <= 0) return 0;
-    for (let i = 1; i < xs.length; i++) {
-      if (p <= xs[i]) return ys[i - 1] + ((p - xs[i - 1]) / (xs[i] - xs[i - 1] || 1)) * (ys[i] - ys[i - 1]);
-    }
-    return 1;
-  });
-  const scrollDrawn = useSpring(mapped, { stiffness: 110, damping: 28, restDelta: 0.0005 });
-
-  // On phones the chart sits above the cards, so it simply draws itself once it comes into view.
+  // The curve draws itself once, oldest to newest, when the chart comes into view.
   const viewDrawn = useMotionValue(0);
   useEffect(() => {
-    if (!desktop && chartInView && !reduced) {
+    if (chartInView && !reduced) {
       const a = animate(viewDrawn, 1, { duration: 2.4, ease: [0.22, 1, 0.36, 1] });
       return () => a.stop();
     }
-  }, [desktop, chartInView, reduced, viewDrawn]);
+  }, [chartInView, reduced, viewDrawn]);
   const full = useMotionValue(1);
-  const drawn = reduced ? full : desktop ? scrollDrawn : viewDrawn;
+  const drawn = reduced ? full : viewDrawn;
 
   // Which checkpoints the curve has passed, and which card is being read.
   const countReached = (f: number) => geometry.checkpointFracs.filter((c) => f >= c - 0.004).length;
@@ -142,7 +131,7 @@ export default function Experience() {
     setActive(best);
   });
 
-  const activeJob = jobs[active];
+  const activeJob = cards[active];
 
   return (
     <section id="experience" className="relative mx-auto max-w-6xl px-6 py-28">
@@ -171,13 +160,13 @@ export default function Experience() {
                 ticks={ticks}
                 drawn={drawn}
                 reached={reached}
-                active={desktop ? active : -1}
+                active={desktop ? epochOf(active) : -1}
                 compact={!desktop}
               />
               {/* training log for the card being read (desktop only, where the chart stays in view) */}
               <div className="mt-3 hidden border-t border-white/5 pt-3 font-mono text-xs leading-relaxed lg:block">
                 <p className="text-slate-400">
-                  epoch {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+                  epoch {String(epochOf(active) + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
                   <span className="text-slate-600"> · </span>
                   <span style={{ color: `rgb(${ACCENT[activeJob.visual]})` }}>{activeJob.company}</span>
                 </p>
@@ -199,7 +188,7 @@ export default function Experience() {
 
         {/* cards */}
         <div ref={listRef} className="relative space-y-8 lg:py-[14vh]">
-          {jobs.map((job, i) => {
+          {cards.map((job, i) => {
             const isActive = desktop && i === active;
             const acc = ACCENT[job.visual];
             const dur = duration(job.period);
@@ -232,7 +221,7 @@ export default function Experience() {
 
                   <div className="relative p-7">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                      <span style={{ color: `rgb(${acc})` }}>epoch_{String(i + 1).padStart(2, "0")}</span>
+                      <span style={{ color: `rgb(${acc})` }}>epoch_{String(epochOf(i) + 1).padStart(2, "0")}</span>
                       <span className="text-slate-600">·</span>
                       <span className="text-slate-300">{job.period}</span>
                       {dur && <span className="text-slate-500">· {dur}</span>}

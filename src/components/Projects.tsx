@@ -7,7 +7,7 @@ export default function Projects() {
     <section id="projects" className="relative mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
         title="Things I've built"
-        subtitle="From computer vision on the road to generative AI for marketing. Hover a card to look closer."
+        subtitle="Led by GenCopy, an AI marketing studio you can try right now, followed by computer vision on the road and behind the wheel. Hover a card to look closer."
       />
       <div className="grid gap-8 md:grid-cols-2">
         {projects.map((p, i) => (

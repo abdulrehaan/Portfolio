@@ -32,13 +32,17 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(py, [0, 1], [10, -10]), { stiffness: 180, damping: 18 });
-  const rotateY = useSpring(useTransform(px, [0, 1], [-10, 10]), { stiffness: 180, damping: 18 });
+  // The wide featured card tilts less, so it doesn't swing too far at the edges
+  const tilt = project.featured ? 4 : 10;
+  const rotateX = useSpring(useTransform(py, [0, 1], [tilt, -tilt]), { stiffness: 180, damping: 18 });
+  const rotateY = useSpring(useTransform(px, [0, 1], [-tilt, tilt]), { stiffness: 180, damping: 18 });
   const mx = useTransform(px, (v) => `${v * 100}%`);
   const my = useTransform(py, (v) => `${v * 100}%`);
   const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.16), transparent 60%)`;
   const Icon = icons[project.icon];
   const [cardOpen, setCardOpen] = useState(false);
+  const showImage = Boolean(project.featured && project.image);
+  const liveHref = project.links?.find((l) => l.kind === "live")?.href;
   const closeCard = useCallback(() => setCardOpen(false), []);
 
   const onMove = (e: MouseEvent) => {
@@ -58,6 +62,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay: (index % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
       style={{ perspective: 1000 }}
+      className={project.featured ? "md:col-span-2" : undefined}
     >
       <motion.article
         ref={ref}
@@ -78,7 +83,11 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-neon to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
 
-        <div style={{ transform: "translateZ(40px)" }} className="relative">
+        <div
+          style={{ transform: "translateZ(40px)" }}
+          className={`relative ${showImage ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-10" : ""}`}
+        >
+          <div>
           <div className="flex items-start justify-between gap-4">
             <div className="rounded-2xl border border-cyan-neon/20 bg-cyan-neon/5 p-3 text-cyan-neon transition duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(34,211,238,0.5)]">
               <Icon className="h-7 w-7" />
@@ -89,9 +98,15 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             </div>
           </div>
 
-          <p className="mt-6 font-mono text-xs text-violet-neon">
-            project_{String(index + 1).padStart(2, "0")}
-          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs">
+            <span className="text-violet-neon">project_{String(index + 1).padStart(2, "0")}</span>
+            {project.featured && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-neon/40 bg-cyan-neon/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-cyan-neon">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                Featured · live
+              </span>
+            )}
+          </div>
           <h3 className="mt-1 text-2xl font-bold text-white transition-colors group-hover:text-cyan-neon">
             {project.title}
           </h3>
@@ -142,16 +157,23 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               )}
               {project.links?.map((l) => {
                 const { label, Icon: LinkIcon } = linkKinds[l.kind];
+                // On the featured project, the live link is the main call to action
+                const primary = project.featured && l.kind === "live";
                 return (
                   <a
                     key={l.href}
                     href={l.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-xs text-slate-300 transition hover:border-violet-neon hover:text-violet-neon"
+                    className={
+                      primary
+                        ? "inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-neon to-violet-neon px-4 py-2 font-mono text-xs font-semibold text-void shadow-[0_0_20px_rgba(34,211,238,0.35)] transition hover:shadow-[0_0_30px_rgba(168,85,247,0.55)]"
+                        : "inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 font-mono text-xs text-slate-300 transition hover:border-violet-neon hover:text-violet-neon"
+                    }
                   >
                     <LinkIcon className="h-3.5 w-3.5" />
-                    {label}
+                    {primary ? "Try it live" : label}
+                    {primary && <ArrowUpRight className="h-3.5 w-3.5" />}
                   </a>
                 );
               })}
@@ -162,6 +184,26 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 </span>
               )}
             </div>
+          )}
+          </div>
+
+          {showImage && project.image && (
+            <a
+              href={liveHref ?? project.image.src}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${project.title}${liveHref ? " live" : ""}`}
+              className="mt-8 block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.45)] transition duration-500 hover:border-cyan-neon/50 lg:mt-0"
+            >
+              <img
+                src={project.image.src}
+                alt={project.image.alt}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+                className="h-auto w-full transition duration-700 group-hover:scale-[1.03]"
+              />
+            </a>
           )}
         </div>
       </motion.article>

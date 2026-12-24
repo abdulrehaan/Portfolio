@@ -11,11 +11,11 @@ The site has a futuristic, neural-network theme and is built with React and Type
 
 | Section | Content |
 | --- | --- |
-| Hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", and links to projects, resume, LinkedIn and GitHub |
+| Hero | Black-and-white portrait that fades smoothly into the page, "Hi, I'm Rehaan.", links to projects, resume, LinkedIn and GitHub, and a link to the featured project's live app |
 | About | A bio that lights up word by word like an attention model, education, and stat cards with animated mini-charts |
 | Skills | An interactive neural web that bursts open into skill groups and skills as it scrolls into view (click the core to collapse or reopen); phones also get a plain skill list |
-| Experience | Career drawn as a training-loss curve that draws itself as you scroll; each internship is a checkpoint, and each card has an animated background showing that kind of work |
-| Projects | Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations); Driver Drowsiness also has an animated "how it works" diagram |
+| Experience | Career drawn as a training-loss curve; each internship is a checkpoint. Cards are listed newest first, the checkpoint of the card you're reading lights up, and each card has an animated background showing that kind of work |
+| Projects | GenCopy first as a full-width featured card with a "Try it live" button, then Problem → Built → Impact cards, each with a model card (model details, data, evaluation, limitations); Driver Drowsiness also has an animated "how it works" diagram |
 | Certifications | Courses and certificates that spiral out from the centre over a slowly turning spiral |
 | Contact | Email (with a copy button), LinkedIn and GitHub |
 
