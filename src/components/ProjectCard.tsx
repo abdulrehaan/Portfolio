@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type MouseEvent } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "motion/react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -40,9 +40,12 @@ export default function ProjectCard({ project, index, wide = false }: { project:
   const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(34,211,238,0.16), transparent 60%)`;
   const Icon = icons[project.icon];
   const [cardOpen, setCardOpen] = useState(false);
-  const showImage = Boolean(project.featured && project.image);
-  // A full-width card with no image lays Problem, Built and Impact out side by side
-  const spread = wide && !showImage;
+  const reduceMotion = useReducedMotion();
+  const showVideo = Boolean(project.video);
+  const showImage = !showVideo && Boolean(project.featured && project.image);
+  const showMedia = showVideo || showImage;
+  // A full-width card with no image or video lays Problem, Built and Impact out side by side
+  const spread = wide && !showMedia;
   const liveHref = project.links?.find((l) => l.kind === "live")?.href;
   const closeCard = useCallback(() => setCardOpen(false), []);
 
@@ -86,7 +89,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
 
         <div
           style={{ transform: "translateZ(40px)" }}
-          className={`relative ${showImage ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-10" : ""}`}
+          className={`relative ${showMedia ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-10" : ""}`}
         >
           <div>
           <div className="flex items-start justify-between gap-4">
@@ -198,6 +201,45 @@ export default function ProjectCard({ project, index, wide = false }: { project:
                 className="h-auto w-full transition duration-700 group-hover:scale-[1.03]"
               />
             </a>
+          )}
+          {showVideo && project.video && (
+            <figure className="mt-8 lg:mt-0">
+              <a
+                href={liveHref ?? project.video.src}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${project.title}${liveHref ? " live" : ""}`}
+                className="block overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_-20px_rgba(34,211,238,0.45)] transition duration-500 hover:border-cyan-neon/50"
+              >
+                {reduceMotion ? (
+                  <img
+                    src={project.video.poster}
+                    alt={project.video.alt}
+                    width={project.video.width}
+                    height={project.video.height}
+                    loading="lazy"
+                    className="h-auto w-full"
+                  />
+                ) : (
+                  <video
+                    src={project.video.src}
+                    poster={project.video.poster}
+                    width={project.video.width}
+                    height={project.video.height}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={project.video.alt}
+                    className="h-auto w-full transition duration-700 group-hover:scale-[1.03]"
+                  />
+                )}
+              </a>
+              {project.video.caption && (
+                <figcaption className="mt-2 text-center font-mono text-[11px] text-slate-500">{project.video.caption}</figcaption>
+              )}
+            </figure>
           )}
         </div>
       </motion.article>

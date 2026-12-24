@@ -144,6 +144,8 @@ export type Project = {
   note?: string; // small label, e.g. why there is no code link
   featured?: boolean; // the main project: shown first, full width, with a preview image
   image?: { src: string; alt: string; width: number; height: number }; // a preview, shown on the featured card
+  // a short silent demo clip, shown beside the text; the poster stands in for it with reduced motion
+  video?: { src: string; poster: string; alt: string; width: number; height: number; caption?: string };
   card?: ModelCard;
 };
 
@@ -204,6 +206,15 @@ export const projects: Project[] = [
     impact:
       "Automatically spots potholes and three kinds of road crack in photos and video, and runs live on an ordinary laptop with no special hardware.",
     note: "Client project · code confidential",
+    links: [{ kind: "live", href: "https://roadguard-altaric.streamlit.app/" }],
+    video: {
+      src: "/projects/roadguard-demo.mp4",
+      poster: "/projects/roadguard-demo.webp",
+      alt: "RoadGuard AI demo: two road photos are uploaded, the model marks a pothole and alligator cracks with risk levels, then the Hazards and Analytics pages list them.",
+      width: 1280,
+      height: 800,
+      caption: "A real run on the live app · sample photos: Wikimedia Commons (CC0)",
+    },
     metric: { value: "0.611", label: "test mAP50 · 7 countries" },
     tech: ["YOLO11 · Ultralytics", "PyTorch", "OpenCV", "Streamlit", "SQLite"],
     icon: "scan",
