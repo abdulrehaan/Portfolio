@@ -52,13 +52,13 @@ export const pillars: { icon: "vision" | "genai" | "data"; title: string; text: 
     icon: "vision",
     title: "Computer Vision",
     text: "Detection models that find things in photos and video, trained, evaluated honestly and built into an app people use.",
-    proof: { label: "RoadGuard AI", to: "/projects#roadguard-ai-card" },
+    proof: { label: "RoadGuard AI", to: "/projects#roadguard-ai" },
   },
   {
     icon: "genai",
     title: "Generative AI",
     text: "LLM-powered tools with careful prompts, safeguards and a real interface, not just a demo notebook.",
-    proof: { label: "GenCopy, live", to: "/projects#gencopy-card" },
+    proof: { label: "GenCopy, live", to: "/projects#gencopy" },
   },
   {
     icon: "data",

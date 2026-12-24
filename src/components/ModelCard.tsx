@@ -59,7 +59,7 @@ function NoteList({ notes }: { notes: CardNote[] }) {
 
 /**
  * A model card (or system card) for one project: what it is, the data, how well it does,
- * what it's for and where it falls short. Shown in full on the Projects page.
+ * what it's for and where it falls short. Shown inside the project's box on the Projects page.
  */
 export default function ModelCard({ project }: { project: Project }) {
   const card = project.card;
@@ -135,15 +135,6 @@ export default function ModelCard({ project }: { project: Project }) {
           </Section>
         )}
 
-        <Section title="Stack">
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <span key={t} className="rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] text-slate-300">
-                {t}
-              </span>
-            ))}
-          </div>
-        </Section>
       </div>
     </div>
   );

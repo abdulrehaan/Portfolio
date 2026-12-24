@@ -1,13 +1,11 @@
 import { useRef, type MouseEvent } from "react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import {
-  ArrowDown,
   ArrowUpRight,
   BookOpen,
   Car,
   Code2,
   Eye,
-  FileText,
   Globe,
   Lock,
   PenTool,
@@ -16,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { slugOf, type Project, type ProjectLink } from "../data/portfolio";
+import ModelCard from "./ModelCard";
 
 const icons: Record<Project["icon"], LucideIcon> = { scan: ScanEye, pen: PenTool, eye: Eye, car: Car };
 
@@ -26,15 +25,14 @@ const linkKinds: Record<ProjectLink["kind"], { label: string; Icon: LucideIcon }
   "case-study": { label: "Case study", Icon: BookOpen },
 };
 
-/** Project card with 3D tilt and a spotlight that follows the cursor. */
-export default function ProjectCard({ project, index, wide = false }: { project: Project; index: number; wide?: boolean }) {
+/**
+ * One box per project: the summary, links and demo at the top, then its full model or system card.
+ * A soft spotlight follows the cursor (no tilt, since the box is long and meant to be read).
+ */
+export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  // Full-width cards tilt less, so they don't swing too far at the edges
-  const tilt = wide ? 2 : 5;
-  const rotateX = useSpring(useTransform(py, [0, 1], [tilt, -tilt]), { stiffness: 180, damping: 18 });
-  const rotateY = useSpring(useTransform(px, [0, 1], [-tilt, tilt]), { stiffness: 180, damping: 18 });
   const mx = useTransform(px, (v) => `${v * 100}%`);
   const my = useTransform(py, (v) => `${v * 100}%`);
   const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx} ${my}, rgba(52,211,153,0.08), transparent 60%)`;
@@ -43,8 +41,6 @@ export default function ProjectCard({ project, index, wide = false }: { project:
   const showVideo = Boolean(project.video);
   const showImage = !showVideo && Boolean(project.featured && project.image);
   const showMedia = showVideo || showImage;
-  // A full-width card with no image or video lays Problem, Built and Impact out side by side
-  const spread = wide && !showMedia;
   const liveHref = project.links?.find((l) => l.kind === "live")?.href;
 
   const onMove = (e: MouseEvent) => {
@@ -63,14 +59,13 @@ export default function ProjectCard({ project, index, wide = false }: { project:
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay: (index % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-      style={{ perspective: 1000 }}
-      className={wide ? "md:col-span-2" : undefined}
+      id={slugOf(project.title)}
+      className="scroll-mt-28"
     >
       <motion.article
         ref={ref}
         onMouseMove={onMove}
         onMouseLeave={reset}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="glass group relative h-full overflow-hidden rounded-3xl p-8 transition-[border-color,box-shadow] duration-500 hover:border-cyan-neon/40 hover:shadow-[0_20px_60px_-15px_rgba(52,211,153,0.17)]"
       >
         <motion.div
@@ -85,7 +80,6 @@ export default function ProjectCard({ project, index, wide = false }: { project:
         />
 
         <div
-          style={{ transform: "translateZ(40px)" }}
           className={`relative ${showMedia ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-10" : ""}`}
         >
           <div>
@@ -106,7 +100,7 @@ export default function ProjectCard({ project, index, wide = false }: { project:
             {project.title}
           </h3>
           <p className="mt-1 text-sm text-slate-300">{project.tagline}</p>
-          <dl className={spread ? "mt-6 grid gap-6 lg:grid-cols-3" : "mt-5 space-y-3"}>
+          <dl className="mt-5 space-y-3">
             {(
               [
                 ["Problem", project.problem],
@@ -114,8 +108,8 @@ export default function ProjectCard({ project, index, wide = false }: { project:
                 ["Impact", project.impact],
               ] as const
             ).map(([label, text]) => (
-              <div key={label} className={spread ? "lg:border-l lg:border-white/5 lg:pl-5 lg:first:border-l-0 lg:first:pl-0" : "sm:grid sm:grid-cols-[4.75rem_1fr] sm:gap-3"}>
-                <dt className={`font-mono text-[11px] uppercase tracking-wider text-violet-neon ${spread ? "mb-1.5" : "sm:pt-0.5"}`}>{label}</dt>
+              <div key={label} className="sm:grid sm:grid-cols-[4.75rem_1fr] sm:gap-3">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-violet-neon sm:pt-0.5">{label}</dt>
                 <dd
                   className={`text-sm leading-relaxed ${label === "Impact" ? "font-medium text-slate-200" : "text-slate-400"}`}
                 >
@@ -136,18 +130,8 @@ export default function ProjectCard({ project, index, wide = false }: { project:
             ))}
           </div>
 
-          {(project.card || project.links?.length || project.note) && (
+          {(project.links?.length || project.note) && (
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {project.card && (
-                <a
-                  href={`#${slugOf(project.title)}-card`}
-                  className="group/btn inline-flex items-center gap-2 rounded-lg border border-cyan-neon/30 bg-cyan-neon/5 px-4 py-2 font-mono text-xs text-cyan-neon transition hover:border-cyan-neon hover:shadow-[0_0_18px_rgba(52,211,153,0.17)]"
-                >
-                  <FileText className="h-4 w-4" />
-                  Read the {project.card.kind === "model" ? "model" : "system"} card
-                  <ArrowDown className="h-3.5 w-3.5 transition group-hover/btn:translate-y-0.5" />
-                </a>
-              )}
               {project.links?.map((l) => {
                 const { label, Icon: LinkIcon } = linkKinds[l.kind];
                 // On the featured project, the live link is the main call to action
@@ -232,6 +216,17 @@ export default function ProjectCard({ project, index, wide = false }: { project:
             </figure>
           )}
         </div>
+
+        {project.card && (
+          <div className="relative mt-10 border-t border-white/10 pt-8">
+            <h4 className="font-display text-3xl font-normal text-white">
+              {project.card.kind === "model" ? "Model card" : "System card"}
+            </h4>
+            <div className="mt-5">
+              <ModelCard project={project} />
+            </div>
+          </div>
+        )}
       </motion.article>
     </motion.div>
   );
